@@ -174,7 +174,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1rem;
         }
         .card {
@@ -186,19 +186,30 @@
             display: flex;
             flex-direction: column;
             min-width: 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: inline-flex;
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(37,99,235,0.28);
+            box-shadow: 0 10px 22px rgba(15,23,42,0.08);
+        }
+        .card-media {
+            height: 210px;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            background: #eff6ff;
-            color: var(--primary);
-            font-size: 1.15rem;
+            padding: 0.75rem;
             margin-bottom: 0.9rem;
-            flex: 0 0 auto;
+            overflow: hidden;
+        }
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
         }
         .card h3 {
             font-size: 1.05rem;
@@ -220,6 +231,13 @@
             color: #334155;
             font-size: 0.78rem;
             font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .card .btn {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.7rem 0.75rem;
+            font-size: 0.92rem;
         }
 
         .note {
@@ -292,13 +310,18 @@
             .hero-card { padding: 1rem; border-radius: 20px; gap: 1rem; }
             .hero p { font-size: 0.96rem; margin-bottom: 1rem; }
             .hero-actions { flex-direction: column; align-items: stretch; }
-            .btn { width: 100%; }
+            .hero-actions .btn { width: 100%; }
             .hero-media { min-height: 180px; padding: 0.75rem; }
             .hero-media img { max-height: 240px; }
             .section { padding: 1rem 0 2rem; }
             .section-head { margin-bottom: 0.85rem; }
-            .grid { grid-template-columns: 1fr; gap: 0.85rem; }
-            .card { padding: 0.95rem; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+            .card { padding: 0.7rem; border-radius: 14px; }
+            .card-media { height: 150px; padding: 0.45rem; margin-bottom: 0.65rem; }
+            .card h3 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+            .card p { font-size: 0.8rem; margin-bottom: 0.6rem; line-height: 1.35; }
+            .tag { font-size: 0.7rem; padding: 0.25rem 0.55rem; margin-bottom: 0.6rem; }
+            .card .btn { font-size: 0.82rem; min-height: 42px; padding: 0.6rem 0.5rem; gap: 0.4rem; }
             .cta-card { padding: 1rem; border-radius: 18px; }
             .cta-actions { width: 100%; flex-direction: column; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
@@ -340,35 +363,116 @@
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <h2>Categorías populares</h2>
+                        <h2>Catálogo del mercado</h2>
                         <p>Seleccionamos productos con buena calidad y presentación.</p>
                     </div>
                 </div>
 
                 <div class="grid">
                     <article class="card">
-                        <div class="card-icon"><i class="fas fa-drumstick-bite" aria-hidden="true"></i></div>
-                        <h3>Carnes y embutidos</h3>
-                        <p>Cortes y opciones prácticas para resolver tus comidas con sabor y rendimiento.</p>
-                        <span class="tag">Calidad garantizada</span>
+                        <div class="card-media"><img src="public/img/productos_mercado/5.png" alt="Producto del mercado 05" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 05</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2005" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
-                        <div class="card-icon"><i class="fas fa-carrot" aria-hidden="true"></i></div>
-                        <h3>Vegetales y viandas</h3>
-                        <p>Productos frescos para la cocina diaria, seleccionados con cuidado.</p>
-                        <span class="tag">Fresco</span>
+                        <div class="card-media"><img src="public/img/productos_mercado/6.png" alt="Producto del mercado 06" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 06</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2006" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
-                        <div class="card-icon"><i class="fas fa-cheese" aria-hidden="true"></i></div>
-                        <h3>Lácteos y básicos</h3>
-                        <p>Artículos esenciales para el hogar con opciones convenientes.</p>
-                        <span class="tag">Para el día a día</span>
+                        <div class="card-media"><img src="public/img/productos_mercado/7.png" alt="Producto del mercado 07" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 07</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2007" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
-                        <div class="card-icon"><i class="fas fa-box-open" aria-hidden="true"></i></div>
-                        <h3>Despensa</h3>
-                        <p>Productos secos y envasados para mantener tu cocina siempre lista.</p>
-                        <span class="tag">Buena variedad</span>
+                        <div class="card-media"><img src="public/img/productos_mercado/10.png" alt="Producto del mercado 10" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 10</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2010" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/11.png" alt="Producto del mercado 11" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 11</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2011" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/12.png" alt="Producto del mercado 12" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 12</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2012" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/13.png" alt="Producto del mercado 13" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 13</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2013" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/14.png" alt="Producto del mercado 14" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 14</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2014" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/16.png" alt="Producto del mercado 16" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 16</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2016" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/17.png" alt="Producto del mercado 17" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 17</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2017" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/18.png" alt="Producto del mercado 18" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 18</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2018" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/20.png" alt="Producto del mercado 20" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 20</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2020" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/21.png" alt="Producto del mercado 21" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 21</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2021" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/22.png" alt="Producto del mercado 22" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 22</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2022" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </article>
+                    <article class="card">
+                        <div class="card-media"><img src="public/img/productos_mercado/23.png" alt="Producto del mercado 23" loading="lazy" decoding="async"></div>
+                        <h3>Producto del Mercado 23</h3>
+                        <p>Consulta disponibilidad y precio con nuestro equipo.</p>
+                        <span class="tag">Disponible</span>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2023" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                 </div>
 
