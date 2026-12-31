@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combos Alimenticios | Rus - Cuban</title>
+    <meta name="description" content="Combos alimenticios para la familia cubana. Opciones de carne, pollo y cerdo con entrega rápida.">
+    <link rel="icon" type="image/png" href="public/img/logo-transparent.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #16a34a;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 16px;
+            --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        .container {
+            width: min(1120px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226,232,240,0.8);
+        }
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 0;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            min-width: 0;
+        }
+        .brand img { width: 42px; height: 42px; object-fit: contain; flex: 0 0 auto; }
+        .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .back-link:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15,23,42,0.08); border-color: #cbd5e1; }
+
+        .hero {
+            padding: 2.25rem 0 1.25rem;
+            background: linear-gradient(180deg, #eff6ff 0%, rgba(248,250,252,0) 100%);
+        }
+        .hero-card {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 1.5rem;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 58ch;
+            margin-bottom: 1.25rem;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            min-height: 48px;
+            padding: 0.85rem 1.1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            text-align: center;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,0.22); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 8px 18px rgba(37,211,102,0.2); }
+        .btn-whatsapp:hover { background: #1fb457; }
+        .hero-media {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            border-radius: 18px;
+            border: 1px solid #e5e7eb;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .hero-media img {
+            width: 100%;
+            max-height: 340px;
+            object-fit: contain;
+        }
+
+        .section { padding: 1.25rem 0 2.5rem; }
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .section-head h2 {
+            font-size: clamp(1.35rem, 4vw, 2rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+        .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-bottom: 0.9rem;
+            flex: 0 0 auto;
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            line-height: 1.3;
+            margin-bottom: 0.35rem;
+        }
+        .card p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 0.9rem;
+        }
+        .price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+        .price { font-size: 1.35rem; font-weight: 800; color: var(--text); }
+        .price-old { font-size: 0.9rem; color: #94a3b8; text-decoration: line-through; }
+        .tag {
+            display: inline-flex;
+            align-self: flex-start;
+            padding: 0.35rem 0.65rem;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .card .btn { width: 100%; margin-top: 0.25rem; }
+
+        .note {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+        .note strong { color: var(--text); }
+
+        .cta { padding: 0 0 2.5rem; }
+        .cta-card {
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            color: #fff;
+            border-radius: 22px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 14px 30px rgba(37,99,235,0.25);
+        }
+        .cta-card h2 { font-size: clamp(1.25rem, 4vw, 1.8rem); line-height: 1.2; margin-bottom: 0.35rem; }
+        .cta-card p { color: rgba(255,255,255,0.88); max-width: 60ch; }
+        .cta-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .btn-light { background: #fff; color: #1d4ed8; }
+        .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+        .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+
+        footer {
+            padding: 1.25rem 0 2rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        .footer-inner a { color: var(--primary); font-weight: 600; }
+
+        @media (max-width: 900px) {
+            .hero-card { grid-template-columns: 1fr; }
+            .hero-media { order: -1; min-height: 220px; }
+            .grid { grid-template-columns: 1fr; }
+            .cta-card { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 640px) {
+            .container { width: min(1120px, calc(100% - 1.25rem)); }
+            .topbar-inner { padding: 0.75rem 0; }
+            .brand span { font-size: 0.95rem; }
+            .back-link { padding: 0.7rem 0.9rem; font-size: 0.9rem; }
+            .hero { padding-top: 1.25rem; }
+            .hero-card { padding: 1rem; border-radius: 20px; gap: 1rem; }
+            .hero p { font-size: 0.96rem; margin-bottom: 1rem; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .btn { width: 100%; }
+            .hero-media { min-height: 180px; padding: 0.75rem; }
+            .hero-media img { max-height: 240px; }
+            .section { padding: 1rem 0 2rem; }
+            .section-head { margin-bottom: 0.85rem; }
+            .grid { gap: 0.85rem; }
+            .card { padding: 0.95rem; }
+            .cta-card { padding: 1rem; border-radius: 18px; }
+            .cta-actions { width: 100%; flex-direction: column; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html" aria-label="Ir al inicio">
+                <img src="public/img/logo-transparent.png" alt="Rus - Cuban">
+                <span>Rus - Cuban</span>
+            </a>
+            <a class="back-link" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <div>
+                        <span class="eyebrow"><i class="fas fa-utensils" aria-hidden="true"></i> Para la familia cubana</span>
+                        <h1>Combos Alimenticios</h1>
+                        <p>Elige el combo que mejor se ajuste a tu familia. Opciones de carne, pollo y cerdo con buena calidad, precios claros y entrega rápida.</p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="https://t.me/+W7KZJHS3BW8zNmIx" target="_blank" rel="noopener"><i class="fab fa-telegram" aria-hidden="true"></i> Pedir en Telegram</a>
+                            <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir en WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="hero-media">
+                        <img src="public/img/combos ok.jpg" alt="Combos alimenticios">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Elige tu combo favorito</h2>
+                        <p>Los combos más populares, listos para resolver tu compra.</p>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <article class="card">
+                        <div class="card-icon"><i class="fas fa-drumstick-bite" aria-hidden="true"></i></div>
+                        <span class="tag">Popular</span>
+                        <h3>Combo Mixto</h3>
+                        <p>Alitas de pollo, muslo, cerdo con piel y sin piel, bistec de cerdo y picadillo.</p>
+                        <div class="price-row">
+                            <span class="price">860 RUB</span>
+                            <span class="price-old">950 RUB</span>
+                        </div>
+                        <a class="btn btn-primary" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener">Consultar</a>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon"><i class="fas fa-egg" aria-hidden="true"></i></div>
+                        <span class="tag">Familiar</span>
+                        <h3>Combo Pollo</h3>
+                        <p>Alitas de pollo, muslo y contramuslo, ideal para comidas variadas en casa.</p>
+                        <div class="price-row">
+                            <span class="price">1750 RUB</span>
+                            <span class="price-old">1950 RUB</span>
+                        </div>
+                        <a class="btn btn-primary" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener">Consultar</a>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon"><i class="fas fa-bacon" aria-hidden="true"></i></div>
+                        <span class="tag">Completo</span>
+                        <h3>Combo Cerdo</h3>
+                        <p>Cerdo con piel, bistec, costilla, cerdo sin piel y picadillo para varias comidas.</p>
+                        <div class="price-row">
+                            <span class="price">3290 RUB</span>
+                            <span class="price-old">3500 RUB</span>
+                        </div>
+                        <a class="btn btn-primary" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener">Consultar</a>
+                    </article>
+                </div>
+
+                <div class="note">
+                    <strong>Nota:</strong> La disponibilidad y los precios pueden variar. Escríbenos por WhatsApp o Telegram para confirmar la oferta actual.
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-card">
+                    <div>
+                        <h2>¿Listo para hacer tu pedido?</h2>
+                        <p>Te atendemos por WhatsApp o Telegram y te confirmamos disponibilidad y entrega.</p>
+                    </div>
+                    <div class="cta-actions">
+                        <a class="btn btn-light" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener">WhatsApp</a>
+                        <a class="btn btn-outline-light" href="index.html#contacto">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>© 2026 Rus - Cuban. Productos frescos para la familia cubana.</p>
+            <a href="index.html">Volver al inicio</a>
+        </div>
+    </footer>
+</body>
+</html>

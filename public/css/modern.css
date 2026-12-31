@@ -972,3 +972,44 @@ a:focus-visible {
         background: none;
     }
 }
+
+/* Link wrapper for category cards */
+.product-category-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-category-link:hover,
+.product-category-link:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mobile: keep product category cards side-by-side */
+@media (max-width: 767.98px) {
+    .products-section .product-category-card {
+        padding: 0.9rem;
+        border-radius: 14px;
+    }
+
+    .products-section .product-category-card img {
+        height: 130px;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .products-section .product-category-card h3 {
+        font-size: 1rem;
+        margin-bottom: 0.35rem;
+        line-height: 1.25;
+    }
+
+    .products-section .product-category-card p {
+        font-size: 0.8rem;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
