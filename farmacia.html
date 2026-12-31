@@ -170,13 +170,19 @@
             position: relative;
             aspect-ratio: 4 / 3;
             border-radius: 22px;
-            background:
-                radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(230, 245, 238, 0.85) 55%, rgba(210, 236, 222, 0.95) 100%);
+            background: linear-gradient(135deg, #f4f1ea 0%, #e6f5ee 100%);
             border: 1px solid rgba(14, 124, 90, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            padding: 1.25rem;
+        }
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 14px;
         }
         .hero-emblem {
             width: 140px;
@@ -366,7 +372,7 @@
             .hero p { font-size: 0.94rem; margin-bottom: 1.2rem; }
             .hero-actions { flex-direction: column; align-items: stretch; }
             .hero-actions .btn { width: 100%; min-height: 50px; }
-            .hero-visual { border-radius: 18px; aspect-ratio: 16 / 9; }
+            .hero-visual { border-radius: 18px; aspect-ratio: 16 / 11; padding: 0.85rem; }
             .hero-emblem { width: 92px; height: 92px; border-radius: 26px; font-size: 2.7rem; }
             .float-chip { font-size: 0.72rem; padding: 0.45rem 0.65rem; border-radius: 13px; }
             .float-chip.c1 { top: 0.85rem; left: 0.85rem; }
@@ -424,8 +430,8 @@
                             <a class="btn btn-telegram" href="https://t.me/+W7KZJHS3BW8zNmIx" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Consultar en Telegram</a>
                         </div>
                     </div>
-                    <div class="hero-visual" role="img" aria-label="Representación gráfica de farmacia">
-                        <div class="hero-emblem"><i class="fa-solid fa-house-medical" aria-hidden="true"></i></div>
+                    <div class="hero-visual">
+                        <img class="hero-photo" src="public/img/farmacia.jpg" alt="Productos y servicios de farmacia Rus - Cuban">
                         <div class="float-chip c1"><i class="fa-solid fa-capsules" aria-hidden="true"></i> Medicamentos</div>
                         <div class="float-chip c2"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Cuidado familiar</div>
                     </div>

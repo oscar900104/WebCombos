@@ -612,12 +612,9 @@ a:focus-visible {
     transform: translateX(4px);
 }
 
-.cat-image-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(230, 245, 238, 0.75) 55%, rgba(214, 239, 226, 0.95) 100%);
+.cat-image-contain img {
+    object-fit: contain !important;
+    padding: 0.5rem;
 }
 
 .cat-icon-wrap {
