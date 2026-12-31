@@ -8,88 +8,110 @@
     <link rel="icon" type="image/png" href="public/img/logo-transparent.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --accent: #16a34a;
-            --bg: #f8fafc;
+            --primary: #0e7c5a;
+            --primary-dark: #0a5f45;
+            --primary-soft: #e6f5ee;
+            --accent: #f59e0b;
+            --accent-soft: #fef3c7;
+            --bg: #faf8f3;
             --surface: #ffffff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --radius: 16px;
-            --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --text: #13221b;
+            --muted: #68776f;
+            --border: #e7e3da;
+            --radius: 20px;
+            --shadow: 0 18px 40px -20px rgba(19, 34, 27, 0.18);
+            --shadow-sm: 0 2px 6px rgba(19, 34, 27, 0.04);
+            --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
         a { color: inherit; text-decoration: none; }
         img { display: block; max-width: 100%; }
-        .container {
-            width: min(1120px, calc(100% - 2rem));
-            margin: 0 auto;
-        }
+        a:focus-visible { outline: 3px solid rgba(14, 124, 90, 0.4); outline-offset: 3px; }
+        .container { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+
         .topbar {
             position: sticky;
             top: 0;
-            z-index: 10;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(226,232,240,0.8);
+            z-index: 20;
+            background: rgba(250, 248, 243, 0.85);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-bottom: 1px solid rgba(231, 227, 218, 0.85);
         }
         .topbar-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: 0.9rem 0;
+            min-height: 74px;
         }
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            min-width: 0;
+            gap: 0.7rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            flex-shrink: 0;
         }
         .brand img { width: 42px; height: 42px; object-fit: contain; flex: 0 0 auto; }
-        .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .nav-pills { display: flex; align-items: center; gap: 0.3rem; }
+        .nav-pills a {
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #35453d;
+            transition: var(--transition);
+        }
+        .nav-pills a:hover { background: rgba(14, 124, 90, 0.08); color: var(--primary); }
+        .nav-pills a.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
         .back-link {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.75rem 1rem;
+            padding: 0.6rem 1.05rem;
             border-radius: 999px;
             border: 1px solid var(--border);
             background: #fff;
             color: var(--text);
-            font-weight: 600;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.88rem;
             white-space: nowrap;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: var(--transition);
         }
-        .back-link:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15,23,42,0.08); border-color: #cbd5e1; }
+        .back-link:hover { transform: translateY(-1px); border-color: rgba(14, 124, 90, 0.35); box-shadow: var(--shadow-sm); }
 
         .hero {
-            padding: 2.25rem 0 1.25rem;
-            background: linear-gradient(180deg, #eff6ff 0%, rgba(248,250,252,0) 100%);
+            padding: clamp(1.5rem, 4vw, 3rem) 0 1.25rem;
+            background:
+                radial-gradient(ellipse 55% 60% at 90% 15%, rgba(245, 158, 11, 0.12), transparent 70%),
+                radial-gradient(ellipse 50% 60% at 5% 20%, rgba(14, 124, 90, 0.11), transparent 70%);
         }
         .hero-card {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 1.5rem;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 2rem;
             align-items: center;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            padding: 1.75rem;
             box-shadow: var(--shadow);
             overflow: hidden;
         }
@@ -97,112 +119,117 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.4rem 0.75rem;
+            padding: 0.4rem 0.85rem;
             border-radius: 999px;
-            background: #dcfce7;
-            color: #166534;
-            font-size: 0.82rem;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 0.8rem;
             font-weight: 700;
-            margin-bottom: 0.9rem;
+            margin-bottom: 1rem;
         }
         h1 {
-            font-size: clamp(1.8rem, 5vw, 3rem);
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.75rem;
+            font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.95rem;
+            color: var(--text);
         }
         .hero p {
             color: var(--muted);
-            font-size: 1rem;
-            max-width: 58ch;
-            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            max-width: 54ch;
+            margin-bottom: 1.5rem;
+            line-height: 1.65;
         }
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            min-height: 48px;
-            padding: 0.85rem 1.1rem;
-            border-radius: 12px;
+            min-height: 50px;
+            padding: 0.85rem 1.35rem;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
+            font-size: 0.95rem;
             border: 1px solid transparent;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            transition: var(--transition);
             text-align: center;
         }
-        .btn:hover { transform: translateY(-1px); }
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,0.22); }
-        .btn-primary:hover { background: var(--primary-dark); }
-        .btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 8px 18px rgba(37,211,102,0.2); }
-        .btn-whatsapp:hover { background: #1fb457; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 12px 26px -14px rgba(14, 124, 90, 0.6); }
+        .btn-primary:hover { box-shadow: 0 16px 30px -14px rgba(14, 124, 90, 0.7); }
+        .btn-whatsapp { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; box-shadow: 0 12px 26px -12px rgba(22, 163, 74, 0.5); }
+        .btn-whatsapp i { font-size: 1.15rem; }
+        .btn-telegram { background: var(--text); color: #fff; box-shadow: 0 12px 26px -14px rgba(19, 34, 27, 0.55); }
+        .btn-telegram i { color: #38bdf8; font-size: 1.05rem; }
         .hero-media {
-            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-            border-radius: 18px;
-            border: 1px solid #e5e7eb;
-            min-height: 260px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
+            aspect-ratio: 4 / 3;
+            border-radius: 22px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f4f1ea, #e6f5ee);
+            border: 1px solid var(--border);
         }
-        .hero-media img {
-            width: 100%;
-            max-height: 340px;
-            object-fit: contain;
-        }
+        .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
-        .section { padding: 1.25rem 0 2.5rem; }
+        .section { padding: 2rem 0 3rem; }
         .section-head {
             display: flex;
             align-items: end;
             justify-content: space-between;
             gap: 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .kicker {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
         }
         .section-head h2 {
-            font-size: clamp(1.35rem, 4vw, 2rem);
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.25rem;
+            font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.35rem;
         }
-        .section-head p { color: var(--muted); font-size: 0.96rem; }
+        .section-head p { color: var(--muted); font-size: 0.98rem; }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 1rem;
-            box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
             min-width: 0;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: var(--transition);
         }
         .card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(37,99,235,0.28);
-            box-shadow: 0 10px 22px rgba(15,23,42,0.08);
+            transform: translateY(-4px);
+            border-color: rgba(14, 124, 90, 0.28);
+            box-shadow: var(--shadow);
         }
         .card-media {
-            height: 210px;
-            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, #faf8f3 0%, #eef5f0 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0.75rem;
-            margin-bottom: 0.9rem;
+            padding: 0.85rem;
+            margin-bottom: 0.95rem;
             overflow: hidden;
         }
         .card-media img {
@@ -210,121 +237,115 @@
             height: 100%;
             object-fit: contain;
             object-position: center;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .card h3 {
-            font-size: 1.05rem;
-            line-height: 1.3;
-            margin-bottom: 0.35rem;
-        }
-        .card p {
-            color: var(--muted);
-            font-size: 0.92rem;
-            margin-bottom: 0.9rem;
-        }
+        .card:hover .card-media img { transform: scale(1.03); }
+        .card h3 { font-size: 1.06rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+        .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 0.85rem; flex: 1; }
         .tag {
-            margin-top: auto;
             display: inline-flex;
+            align-items: center;
             align-self: flex-start;
-            padding: 0.35rem 0.65rem;
+            padding: 0.28rem 0.65rem;
             border-radius: 999px;
-            background: #f1f5f9;
-            color: #334155;
-            font-size: 0.78rem;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 0.74rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.8rem;
         }
-        .card .btn {
-            width: 100%;
-            min-height: 44px;
-            padding: 0.7rem 0.75rem;
-            font-size: 0.92rem;
-        }
+        .card .btn { width: 100%; min-height: 46px; padding: 0.7rem 0.85rem; font-size: 0.9rem; }
 
         .note {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 14px;
-            background: #fff;
+            margin-top: 1.5rem;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            background: #ffffff;
             border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
             color: var(--muted);
-            font-size: 0.94rem;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
         }
+        .note i { color: var(--accent); font-size: 1.05rem; margin-top: 0.15rem; }
         .note strong { color: var(--text); }
 
-        .cta {
-            padding: 0 0 2.5rem;
-        }
+        .cta { padding: 0 0 3rem; }
         .cta-card {
-            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(245, 158, 11, 0.2), transparent 45%),
+                linear-gradient(135deg, #0d2b20 0%, #0e7c5a 100%);
             color: #fff;
-            border-radius: 22px;
-            padding: 1.25rem;
+            border-radius: 28px;
+            padding: 2rem 2.25rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            box-shadow: 0 14px 30px rgba(37,99,235,0.25);
+            gap: 1.5rem;
+            box-shadow: var(--shadow);
         }
-        .cta-card h2 { font-size: clamp(1.25rem, 4vw, 1.8rem); line-height: 1.2; margin-bottom: 0.35rem; }
-        .cta-card p { color: rgba(255,255,255,0.88); max-width: 60ch; }
-        .cta-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-        .btn-light {
-            background: #fff;
-            color: #1d4ed8;
-        }
-        .btn-outline-light {
-            background: transparent;
-            color: #fff;
-            border-color: rgba(255,255,255,0.45);
-        }
-        .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+        .cta-card h2 { color: #fff; font-size: clamp(1.4rem, 3vw, 1.95rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 0.4rem; }
+        .cta-card p { color: rgba(255, 255, 255, 0.82); max-width: 56ch; font-size: 0.96rem; }
+        .cta-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; flex-shrink: 0; }
+        .btn-light { background: #ffffff; color: #0d2b20; }
+        .btn-light:hover { background: #f1f5f4; }
+        .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+        .btn-outline-light:hover { background: rgba(255, 255, 255, 0.18); }
 
-        footer {
-            padding: 1.25rem 0 2rem;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            border-top: 1px solid var(--border);
-            padding-top: 1rem;
-        }
-        .footer-inner a { color: var(--primary); font-weight: 600; }
+        footer { background: #0c1b14; color: #9fb3a9; padding: 1.75rem 0; }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .footer-brand { display: inline-flex; align-items: center; gap: 0.65rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #fff; }
+        .footer-brand img { width: 30px; height: 30px; object-fit: contain; filter: brightness(0) invert(1); }
+        .footer-inner p { font-size: 0.88rem; }
+        .footer-links { display: flex; gap: 1.25rem; }
+        .footer-links a { color: #cbd5d1; font-size: 0.9rem; font-weight: 600; }
+        .footer-links a:hover { color: #6ee7b7; }
 
-        /* Mobile-first adjustments */
+        @media (max-width: 960px) {
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        }
         @media (max-width: 900px) {
-            .hero-card { grid-template-columns: 1fr; }
-            .hero-media { order: -1; min-height: 220px; }
-            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .nav-pills { display: none; }
+            .hero-card { grid-template-columns: 1fr; gap: 1.5rem; }
             .cta-card { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 640px) {
             .container { width: min(1120px, calc(100% - 1.25rem)); }
-            .topbar-inner { padding: 0.75rem 0; }
-            .brand span { font-size: 0.95rem; }
-            .back-link { padding: 0.7rem 0.9rem; font-size: 0.9rem; }
-            .hero { padding-top: 1.25rem; }
-            .hero-card { padding: 1rem; border-radius: 20px; gap: 1rem; }
-            .hero p { font-size: 0.96rem; margin-bottom: 1rem; }
+            .topbar-inner { min-height: 64px; }
+            .brand { font-size: 1.05rem; gap: 0.55rem; }
+            .brand img { width: 36px; height: 36px; }
+            .back-link { padding: 0.52rem 0.85rem; font-size: 0.84rem; }
+            .hero { padding-top: 1rem; }
+            .hero-card { padding: 1rem; border-radius: 24px; gap: 1.15rem; }
+            .eyebrow { font-size: 0.75rem; margin-bottom: 0.8rem; }
+            h1 { font-size: clamp(1.95rem, 8.6vw, 2.35rem); margin-bottom: 0.7rem; }
+            .hero p { font-size: 0.94rem; margin-bottom: 1.2rem; }
             .hero-actions { flex-direction: column; align-items: stretch; }
-            .hero-actions .btn { width: 100%; }
-            .hero-media { min-height: 180px; padding: 0.75rem; }
-            .hero-media img { max-height: 240px; }
-            .section { padding: 1rem 0 2rem; }
-            .section-head { margin-bottom: 0.85rem; }
+            .hero-actions .btn { width: 100%; min-height: 50px; }
+            .hero-media { border-radius: 18px; aspect-ratio: 16 / 10; }
+            .section { padding: 1.5rem 0 2.25rem; }
+            .section-head { margin-bottom: 1.1rem; }
             .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-            .card { padding: 0.7rem; border-radius: 14px; }
-            .card-media { height: 150px; padding: 0.45rem; margin-bottom: 0.65rem; }
-            .card h3 { font-size: 0.95rem; margin-bottom: 0.25rem; }
-            .card p { font-size: 0.8rem; margin-bottom: 0.6rem; line-height: 1.35; }
-            .tag { font-size: 0.7rem; padding: 0.25rem 0.55rem; margin-bottom: 0.6rem; }
-            .card .btn { font-size: 0.82rem; min-height: 42px; padding: 0.6rem 0.5rem; gap: 0.4rem; }
-            .cta-card { padding: 1rem; border-radius: 18px; }
+            .card { padding: 0.65rem; border-radius: 16px; }
+            .card-media { padding: 0.5rem; margin-bottom: 0.65rem; border-radius: 12px; }
+            .card h3 { font-size: 0.9rem; margin-bottom: 0.25rem; line-height: 1.25; }
+            .card p { font-size: 0.76rem; margin-bottom: 0.65rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .tag { font-size: 0.66rem; padding: 0.22rem 0.5rem; margin-bottom: 0.6rem; }
+            .card .btn { font-size: 0.8rem; min-height: 42px; padding: 0.55rem 0.4rem; gap: 0.35rem; }
+            .note { font-size: 0.85rem; padding: 0.9rem 1rem; margin-top: 1.15rem; }
+            .cta { padding-bottom: 2rem; }
+            .cta-card { padding: 1.4rem 1.2rem; border-radius: 22px; gap: 1.15rem; }
             .cta-actions { width: 100%; flex-direction: column; }
-            .footer-inner { flex-direction: column; align-items: flex-start; }
+            .cta-actions .btn { width: 100%; }
+            .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.85rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
@@ -335,7 +356,13 @@
                 <img src="public/img/logo-transparent.png" alt="Rus - Cuban">
                 <span>Rus - Cuban</span>
             </a>
-            <a class="back-link" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver</a>
+            <nav class="nav-pills" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="combos.html">Combos</a>
+                <a href="mercado.html" class="active" aria-current="page">Mercado</a>
+                <a href="farmacia.html">Farmacia</a>
+            </nav>
+            <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver</a>
         </div>
     </header>
 
@@ -344,12 +371,12 @@
             <div class="container">
                 <div class="hero-card">
                     <div>
-                        <span class="eyebrow"><i class="fas fa-leaf" aria-hidden="true"></i> Fresco y seleccionado</span>
+                        <span class="eyebrow"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Fresco y seleccionado</span>
                         <h1>Productos del Mercado</h1>
                         <p>Encuentra productos frescos y de calidad para tu día a día. Preparamos opciones pensadas para la familia cubana, con atención rápida y entrega confiable.</p>
                         <div class="hero-actions">
-                            <a class="btn btn-primary" href="https://t.me/+W7KZJHS3BW8zNmIx" target="_blank" rel="noopener"><i class="fab fa-telegram" aria-hidden="true"></i> Consultar en Telegram</a>
-                            <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar en WhatsApp</a>
+                            <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar en WhatsApp</a>
+                            <a class="btn btn-telegram" href="https://t.me/+W7KZJHS3BW8zNmIx" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Consultar en Telegram</a>
                         </div>
                     </div>
                     <div class="hero-media">
@@ -363,6 +390,7 @@
             <div class="container">
                 <div class="section-head">
                     <div>
+                        <span class="kicker">Catálogo completo</span>
                         <h2>Catálogo del mercado</h2>
                         <p>Seleccionamos productos con buena calidad y presentación.</p>
                     </div>
@@ -374,110 +402,111 @@
                         <h3>Producto del Mercado 05</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2005" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2005" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/6.png" alt="Producto del mercado 06" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 06</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2006" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2006" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/7.png" alt="Producto del mercado 07" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 07</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2007" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2007" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/10.png" alt="Producto del mercado 10" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 10</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2010" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2010" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/11.png" alt="Producto del mercado 11" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 11</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2011" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2011" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/12.png" alt="Producto del mercado 12" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 12</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2012" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2012" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/13.png" alt="Producto del mercado 13" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 13</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2013" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2013" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/14.png" alt="Producto del mercado 14" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 14</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2014" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2014" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/16.png" alt="Producto del mercado 16" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 16</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2016" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2016" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/17.png" alt="Producto del mercado 17" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 17</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2017" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2017" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/18.png" alt="Producto del mercado 18" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 18</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2018" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/20.png" alt="Producto del mercado 20" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 20</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2020" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2020" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/21.png" alt="Producto del mercado 21" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 21</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2021" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2021" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/22.png" alt="Producto del mercado 22" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 22</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2022" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2022" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                     <article class="card">
                         <div class="card-media"><img src="public/img/productos_mercado/23.png" alt="Producto del mercado 23" loading="lazy" decoding="async"></div>
                         <h3>Producto del Mercado 23</h3>
                         <p>Consulta disponibilidad y precio con nuestro equipo.</p>
                         <span class="tag">Disponible</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2023" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20el%20producto%20del%20mercado%2023" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
                     </article>
                 </div>
 
                 <div class="note">
-                    <strong>Nota:</strong> La disponibilidad y los precios pueden variar. Escríbenos por WhatsApp o Telegram para recibir la oferta actualizada.
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <div><strong>Nota:</strong> La disponibilidad y los precios pueden variar. Escríbenos por WhatsApp o Telegram para recibir la oferta actualizada.</div>
                 </div>
             </div>
         </section>
@@ -490,7 +519,7 @@
                         <p>Te compartimos el listado actualizado y te ayudamos a elegir la mejor opción según lo que necesites.</p>
                     </div>
                     <div class="cta-actions">
-                        <a class="btn btn-light" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener">WhatsApp</a>
+                        <a class="btn btn-light" href="https://chat.whatsapp.com/J6qJF1WrFUmAd3LbcdCOkh" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
                         <a class="btn btn-outline-light" href="index.html#contacto">Contacto</a>
                     </div>
                 </div>
@@ -500,8 +529,15 @@
 
     <footer>
         <div class="container footer-inner">
-            <p>© 2026 Rus - Cuban. Productos frescos para la familia cubana.</p>
-            <a href="index.html">Volver al inicio</a>
+            <div>
+                <div class="footer-brand"><img src="public/img/logo-transparent.png" alt="" aria-hidden="true"><span>Rus - Cuban</span></div>
+                <p>© 2026 Rus - Cuban. Productos frescos para la familia cubana.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="combos.html">Combos</a>
+                <a href="farmacia.html">Farmacia</a>
+            </div>
         </div>
     </footer>
 </body>
