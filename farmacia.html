@@ -39,7 +39,7 @@
         h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
         a { color: inherit; text-decoration: none; }
         img { display: block; max-width: 100%; }
-        a:focus-visible { outline: 3px solid rgba(14, 124, 90, 0.4); outline-offset: 3px; }
+        a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid rgba(14, 124, 90, 0.4); outline-offset: 3px; }
         .container { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
 
         .topbar {
@@ -178,25 +178,7 @@
             overflow: hidden;
             padding: 1.25rem;
         }
-        .hero-photo {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 14px;
-        }
-        .hero-emblem {
-            width: 140px;
-            height: 140px;
-            border-radius: 38px;
-            background: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            color: var(--primary);
-            box-shadow: 0 28px 50px -20px rgba(14, 124, 90, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.95);
-        }
+        .hero-photo { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
         .float-chip {
             position: absolute;
             display: inline-flex;
@@ -244,62 +226,178 @@
         }
         .section-head p { color: var(--muted); font-size: 0.98rem; }
 
-        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-        .card {
-            background: var(--surface);
+        /* ===== CATÁLOGO ===== */
+        .tools { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.25rem; }
+        .search-wrap { position: relative; }
+        .search-wrap > i {
+            position: absolute;
+            left: 1.05rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+        .search-wrap input {
+            width: 100%;
+            min-height: 54px;
+            padding: 0.9rem 1rem 0.9rem 2.7rem;
+            border-radius: 16px;
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.25rem;
+            background: #fff;
+            font-family: inherit;
+            font-size: 0.96rem;
+            color: var(--text);
             box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
             transition: var(--transition);
         }
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(14, 124, 90, 0.28);
-            box-shadow: var(--shadow);
-        }
-        .card-media {
-            aspect-ratio: 16 / 10;
-            background: linear-gradient(135deg, #faf8f3 0%, #e6f5ee 100%);
+        .search-wrap input::placeholder { color: #9aa8a1; }
+        .search-wrap input:focus { border-color: rgba(14, 124, 90, 0.5); box-shadow: 0 0 0 4px rgba(14, 124, 90, 0.1); }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .chip {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #35453d;
+            background: #fff;
             border: 1px solid var(--border);
-            border-radius: 15px;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .chip:hover { border-color: rgba(14, 124, 90, 0.35); color: var(--primary); transform: translateY(-1px); }
+        .chip.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 10px 20px -12px rgba(14, 124, 90, 0.8);
+        }
+
+        .results {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .cat-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.25rem;
+            transition: var(--transition);
+        }
+        .cat-head {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
             margin-bottom: 1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed var(--border);
         }
-        .card-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 20px;
-            background: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.75rem;
-            color: var(--primary);
-            box-shadow: 0 14px 28px -14px rgba(14, 124, 90, 0.35);
-            transition: transform var(--transition);
-        }
-        .card:hover .card-icon { transform: scale(1.06); }
-        .card h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-        .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.85rem; flex: 1; }
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            align-self: flex-start;
-            padding: 0.28rem 0.65rem;
-            border-radius: 999px;
+        .cat-title { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+        .cat-ico {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 auto;
+            border-radius: 14px;
             background: var(--primary-soft);
             color: var(--primary-dark);
-            font-size: 0.74rem;
-            font-weight: 700;
-            margin-bottom: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
         }
-        .card .btn { width: 100%; min-height: 46px; padding: 0.7rem 0.85rem; font-size: 0.9rem; }
+        .cat-title h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        .cat-count { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+        .cat-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .cat-link:hover { border-color: rgba(14, 124, 90, 0.4); background: var(--primary-soft); }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.65rem;
+        }
+        .prod {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.7rem 0.8rem;
+            background: #fdfcfa;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            transition: var(--transition);
+        }
+        .prod:hover { border-color: rgba(14, 124, 90, 0.32); background: #fff; box-shadow: var(--shadow-sm); }
+        .prod-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.55rem; }
+        .prod-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text);
+        }
+        .price {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+        .prod-desc { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.1rem; }
+        .badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.18rem 0.5rem;
+            border-radius: 999px;
+        }
+        .badge-offer { background: var(--accent-soft); color: #92400e; }
+        .badge-out { background: #fee2e2; color: #b91c1c; }
+        .badge-info { background: var(--primary-soft); color: var(--primary-dark); }
+        .prod.is-out { background: #fbf8f8; border-style: dashed; }
+        .prod.is-out .prod-name { color: #7b8a83; }
+        .prod.is-out .price { color: #9aa8a1; }
+
+        .is-hidden { display: none !important; }
+
+        .empty {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+            background: #fff;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .empty i { display: block; font-size: 1.6rem; color: var(--primary); margin-bottom: 0.6rem; }
 
         .note {
             margin-top: 1.5rem;
@@ -350,9 +448,24 @@
         .footer-links a { color: #cbd5d1; font-size: 0.9rem; font-weight: 600; }
         .footer-links a:hover { color: #6ee7b7; }
 
-        @media (max-width: 960px) {
-            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .to-top {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 15;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 124, 90, 0.92);
+            color: #fff;
+            box-shadow: 0 12px 26px -12px rgba(14, 124, 90, 0.9);
+            transition: var(--transition);
         }
+        .to-top:hover { transform: translateY(-3px); background: var(--primary-dark); }
+
         @media (max-width: 900px) {
             .nav-pills { display: none; }
             .hero-card { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -373,20 +486,26 @@
             .hero-actions { flex-direction: column; align-items: stretch; }
             .hero-actions .btn { width: 100%; min-height: 50px; }
             .hero-visual { border-radius: 18px; aspect-ratio: 16 / 11; padding: 0.85rem; }
-            .hero-emblem { width: 92px; height: 92px; border-radius: 26px; font-size: 2.7rem; }
             .float-chip { font-size: 0.72rem; padding: 0.45rem 0.65rem; border-radius: 13px; }
             .float-chip.c1 { top: 0.85rem; left: 0.85rem; }
             .float-chip.c2 { bottom: 0.85rem; right: 0.85rem; }
             .section { padding: 1.5rem 0 2.25rem; }
             .section-head { margin-bottom: 1.1rem; }
-            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-            .card { padding: 0.65rem; border-radius: 16px; }
-            .card-media { aspect-ratio: 16 / 10; margin-bottom: 0.65rem; border-radius: 12px; }
-            .card-icon { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; }
-            .card h3 { font-size: 0.92rem; margin-bottom: 0.25rem; line-height: 1.25; }
-            .card p { font-size: 0.76rem; margin-bottom: 0.65rem; line-height: 1.35; }
-            .tag { font-size: 0.64rem; padding: 0.2rem 0.48rem; margin-bottom: 0.6rem; }
-            .card .btn { font-size: 0.8rem; min-height: 42px; padding: 0.55rem 0.4rem; gap: 0.35rem; }
+            .cat-block { padding: 0.9rem; border-radius: 18px; }
+            .cat-head { gap: 0.6rem; margin-bottom: 0.75rem; padding-bottom: 0.7rem; }
+            .cat-ico { width: 38px; height: 38px; border-radius: 12px; font-size: 0.9rem; }
+            .cat-title h3 { font-size: 0.97rem; }
+            .cat-count { font-size: 0.72rem; }
+            .cat-link { padding: 0.4rem 0.7rem; font-size: 0.74rem; }
+            .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+            .prod { padding: 0.55rem 0.6rem; border-radius: 12px; }
+            .prod-top { flex-direction: column; gap: 0.15rem; }
+            .prod-name { font-size: 0.78rem; line-height: 1.25; }
+            .price { font-size: 0.82rem; }
+            .prod-desc { font-size: 0.69rem; line-height: 1.3; }
+            .badge { font-size: 0.58rem; padding: 0.14rem 0.4rem; }
+            .chip { font-size: 0.76rem; padding: 0.4rem 0.7rem; }
+            .search-wrap input { min-height: 50px; font-size: 0.9rem; }
             .note { font-size: 0.85rem; padding: 0.9rem 1rem; margin-top: 1.15rem; }
             .cta { padding-bottom: 2rem; }
             .cta-card { padding: 1.4rem 1.2rem; border-radius: 22px; gap: 1.15rem; }
@@ -439,69 +558,1396 @@
             </div>
         </section>
 
-        <section class="section">
+        <section class="section" id="catalogo">
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <span class="kicker">Categorías de farmacia</span>
-                        <h2>¿Qué necesitas cuidar hoy?</h2>
-                        <p>Escríbenos por la categoría o el producto específico que buscas.</p>
+                        <span class="kicker">Catálogo de farmacia</span>
+                        <h2>Medicamentos y productos disponibles</h2>
+                        <p>Busca por nombre o filtra por categoría. Los precios están en USD y pueden variar; confirma disponibilidad con nuestro equipo.</p>
                     </div>
                 </div>
 
-                <div class="grid">
-                    <article class="card">
-                        <div class="card-media"><div class="card-icon"><i class="fa-solid fa-pills" aria-hidden="true"></i></div></div>
-                        <h3>Medicamentos</h3>
-                        <p>Consulta disponibilidad de medicamentos de uso habitual y de prescripción.</p>
-                        <span class="tag">Bajo consulta</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20disponibilidad%20de%20medicamentos" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
-                    </article>
+                <div class="tools">
+                    <div class="search-wrap">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="buscador" placeholder="Buscar medicamento o producto (ej. paracetamol, jarabe, vitamina C…)" aria-label="Buscar producto">
+                    </div>
+                    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría">
+                        <button class="chip active" data-cat="all" type="button">Todos</button>
+                        <button class="chip" data-cat="varios" type="button">Varios</button>
+                        <button class="chip" data-cat="insecticidas" type="button">Insecticidas</button>
+                        <button class="chip" data-cat="dolor" type="button">Dolor y fiebre</button>
+                        <button class="chip" data-cat="prostata" type="button">Próstata</button>
+                        <button class="chip" data-cat="gota" type="button">Gota</button>
+                        <button class="chip" data-cat="anemia" type="button">Anemia</button>
+                        <button class="chip" data-cat="mental" type="button">Salud mental</button>
+                        <button class="chip" data-cat="anticonceptivos" type="button">Anticonceptivos</button>
+                        <button class="chip" data-cat="tiroides" type="button">Tiroides</button>
+                        <button class="chip" data-cat="diabetes" type="button">Diabetes</button>
+                        <button class="chip" data-cat="antibioticos" type="button">Antibióticos</button>
+                        <button class="chip" data-cat="estomago" type="button">Estómago</button>
+                        <button class="chip" data-cat="presion" type="button">Presión y corazón</button>
+                        <button class="chip" data-cat="vaginales" type="button">Vaginales</button>
+                        <button class="chip" data-cat="asma" type="button">Asma y gripe</button>
+                        <button class="chip" data-cat="mareos" type="button">Mareos</button>
+                        <button class="chip" data-cat="gotas" type="button">Gotas</button>
+                        <button class="chip" data-cat="vitaminas" type="button">Vitaminas</button>
+                        <button class="chip" data-cat="curaciones" type="button">Curaciones</button>
+                        <button class="chip" data-cat="hongos" type="button">Hongos y parásitos</button>
+                        <button class="chip" data-cat="cremas" type="button">Cremas y ungüentos</button>
+                    </div>
+                </div>
 
-                    <article class="card">
-                        <div class="card-media"><div class="card-icon"><i class="fa-solid fa-pump-soap" aria-hidden="true"></i></div></div>
-                        <h3>Cuidado personal</h3>
-                        <p>Artículos de higiene diaria y cuidado personal para toda la familia.</p>
-                        <span class="tag">Higiene diaria</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20cuidado%20personal" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
-                    </article>
+                <p class="results" id="resultados" aria-live="polite"></p>
 
-                    <article class="card">
-                        <div class="card-media"><div class="card-icon"><i class="fa-solid fa-capsules" aria-hidden="true"></i></div></div>
-                        <h3>Vitaminas y suplementos</h3>
-                        <p>Suplementos nutricionales y vitaminas para complementar tu bienestar.</p>
-                        <span class="tag">Bienestar</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20por%20vitaminas%20y%20suplementos" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
-                    </article>
+                <!-- ============ VARIOS ============ -->
+                <article class="cat-block" data-cat="varios" data-title="Varios">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Varios</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Hilo dental encerado sabor menta">
+                            <div class="prod-top"><h4 class="prod-name">Hilo dental encerado sabor menta</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">Estuche plástico dispensador con ovillo de 50 metros</p>
+                        </div>
+                        <div class="prod" data-name="Minoxidil tratamiento de la alopecia caída del cabello">
+                            <div class="prod-top"><h4 class="prod-name">Minoxidil</h4><span class="price">2000 RUB</span></div>
+                            <p class="prod-desc">Tratamiento de la alopecia (caída del cabello) · frasco atomizador de 60 ml</p>
+                        </div>
+                        <div class="prod" data-name="Oxímetro digital mide nivel de oxígeno en sangre y frecuencia cardíaca">
+                            <div class="prod-top"><h4 class="prod-name">Oxímetro digital</h4><span class="price">800 RUB</span></div>
+                            <p class="prod-desc">Mide el nivel de oxígeno en sangre y la frecuencia cardíaca · incluye pilas</p>
+                        </div>
+                        <div class="prod" data-name="Aparato auditivo incluye pila">
+                            <div class="prod-top"><h4 class="prod-name">Aparato auditivo</h4><span class="price">1200 RUB</span></div>
+                            <p class="prod-desc">Incluye pila para el uso más una de repuesto</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Pila de repuesto para aparato auditivo">
+                            <div class="prod-top"><h4 class="prod-name">Pila de repuesto para aparato auditivo</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Una pila</p>
+                        </div>
+                        <div class="prod" data-name="Té de pasiflora para dormir">
+                            <div class="prod-top"><h4 class="prod-name">Té de pasiflora</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Para dormir · caja con 20 bolsitas · contiene azahar, toronjil y zapote blanco</p>
+                        </div>
+                        
+                        <div class="prod" data-name="Estevia endulzante natural para diabéticos">
+                            <div class="prod-top"><h4 class="prod-name">Estevia</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">Endulzante natural para diabéticos y personas que hacen dieta · 10 sobres · un sobre equivale a dos cucharaditas de azúcar</p>
+                        </div>
+                        <div class="prod" data-name="Tampones vaginales con aplicador TAMPAX">
+                            <div class="prod-top"><h4 class="prod-name">Tampones vaginales con aplicador TAMPAX</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">Cada uno</p>
+                            <div class="badges"></div>
+                        </div>
+                        
+                        <div class="prod" data-name="Termómetro digital">
+                            <div class="prod-top"><h4 class="prod-name">Termómetro digital</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">Termómetro digital</p>
+                        </div>
+                        <div class="prod" data-name="Talco desodorante para los pies">
+                            <div class="prod-top"><h4 class="prod-name">Talco desodorante</h4><span class="price">850 RUB</span></div>
+                            <p class="prod-desc">Para los pies · frasco de 200 g</p>
+                        </div>
+                        <div class="prod" data-name="Líquido para quemar verrugas ácido acético">
+                            <div class="prod-top"><h4 class="prod-name">Líquido para quemar verrugas</h4><span class="price">850 RUB</span></div>
+                            <p class="prod-desc">Ácido acético · frasco de 9 ml</p>
+                        </div>
+                    </div>
+                </article>
 
-                    <article class="card">
-                        <div class="card-media"><div class="card-icon"><i class="fa-solid fa-briefcase-medical" aria-hidden="true"></i></div></div>
-                        <h3>Primeros auxilios</h3>
-                        <p>Curitas, gasas, alcohol, apósitos y materiales básicos para el botiquín.</p>
-                        <span class="tag">Botiquín</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20por%20productos%20de%20primeros%20auxilios" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
-                    </article>
+                <!-- ============ INSECTICIDAS ============ -->
+                <article class="cat-block" data-cat="insecticidas" data-title="Insecticidas y venenos">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-bug" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Insecticidas y venenos</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Repelente corporal en crema PLESCENT">
+                            <div class="prod-top"><h4 class="prod-name">Repelente corporal en crema PLESCENT</h4><span class="price">1300 RUB</span></div>
+                            <p class="prod-desc">Duración 5 horas · frasco de 200 ml</p>
+                        </div>
+                        <div class="prod" data-name="Espirales de incienso para mosquitos">
+                            <div class="prod-top"><h4 class="prod-name">Espirales de incienso para mosquitos</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Caja con 10 espirales</p>
+                        </div>
+                        <div class="prod" data-name="Veneno para moscas mosquitos chinches cucarachas hormigas insectos">
+                            <div class="prod-top"><h4 class="prod-name">Veneno para insectos</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Moscas, mosquitos, chinches, cucarachas, hormigas y otros · 1 sobre con 12 g de polvo para diluir en 1 litro de agua y esparcir con atomizador</p>
+                        </div>
+                        <div class="prod" data-name="Veneno para ratas">
+                            <div class="prod-top"><h4 class="prod-name">Veneno para ratas</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Sobre con 5 g de polvo · se aplica directamente en la zona afectada</p>
+                        </div>
+                        <div class="prod" data-name="Atomizador para esparcir el veneno">
+                            <div class="prod-top"><h4 class="prod-name">Atomizador para esparcir el veneno</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">Le sirve a los pepinos de refresco</p>
+                        </div>
+                        <div class="prod" data-name="Líquido para desinfectar el agua de tomar y los alimentos">
+                            <div class="prod-top"><h4 class="prod-name">Líquido para desinfectar el agua de tomar y los alimentos</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 20 ml · 2 gotas por litro · rinde para purificar 250 litros de agua</p>
+                        </div>
+                    </div>
+                </article>
 
-                    <article class="card">
-                        <div class="card-media"><div class="card-icon"><i class="fa-solid fa-baby" aria-hidden="true"></i></div></div>
-                        <h3>Cuidado del bebé</h3>
-                        <p>Productos de higiene y cuidado delicado para los más pequeños de la casa.</p>
-                        <span class="tag">Bebés</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20por%20productos%20para%20beb%C3%A9s" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
-                    </article>
+                <!-- ============ DOLOR ============ -->
+                <article class="cat-block" data-cat="dolor" data-title="Dolor, inflamación y fiebre">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-tablets" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Dolor, inflamación y fiebre</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Prednisona 5 mg">
+                            <div class="prod-top"><h4 class="prod-name">Prednisona 5 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Prednisona 20 mg">
+                            <div class="prod-top"><h4 class="prod-name">Prednisona 20 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">15 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Hidrocortisona inyectable 100 mg intravenosa intramuscular">
+                            <div class="prod-top"><h4 class="prod-name">Hidrocortisona inyectable 100 mg</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Intravenosa e intramuscular · 1 bulbo</p>
+                        </div>
+                        <div class="prod" data-name="Naproxeno 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Naproxeno 500 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">9 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Metocarbamol con paracetamol 400 mg 350 mg carbafen">
+                            <div class="prod-top"><h4 class="prod-name">Metocarbamol con Paracetamol (Carbafen)</h4><span class="price">275 RUB</span></div>
+                            <p class="prod-desc">400 mg / 350 mg · 10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Migraña paracetamol aspirina cafeína excedrin">
+                            <div class="prod-top"><h4 class="prod-name">Migraña (tipo Excedrin)</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Paracetamol 250 mg, Aspirina 250 mg, Cafeína 65 mg · frasco con 24 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Diclofenaco potásico 25 mg para hipertensos">
+                            <div class="prod-top"><h4 class="prod-name">Diclofenaco potásico 25 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Para hipertensos · 10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Diclofenaco sódico 100 mg liberación prolongada">
+                            <div class="prod-top"><h4 class="prod-name">Diclofenaco sódico 100 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Liberación prolongada · 20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Diclofenaco con complejo B dolocom">
+                            <div class="prod-top"><h4 class="prod-name">Diclofenaco con complejo B</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">Lo mismo que Dolocom · frasco de 30 tabletas · 50 mg diclofenaco sódico, 50 mg B1, 50 mg B6 y 1 mg B12</p>
+                        </div>
+                        <div class="prod" data-name="Diclofenaco sódico inyectable 75 mg">
+                            <div class="prod-top"><h4 class="prod-name">Diclofenaco sódico inyectable 75 mg</h4><span class="price">170 RUB</span></div>
+                            <p class="prod-desc">1 ámpula</p>
+                        </div>
+                        <div class="prod" data-name="Meloxicam similar al piroxican antiinflamatorio 15 mg">
+                            <div class="prod-top"><h4 class="prod-name">Meloxicam 15 mg</h4><span class="price">270 RUB</span></div>
+                            <p class="prod-desc">Similar al Piroxican (antiinflamatorio) · 14 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Ketorolaco inyectable 30 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ketorolaco inyectable 30 mg</h4><span class="price">140 RUB</span></div>
+                            <p class="prod-desc">Ampolleta de 1 ml</p>
+                        </div>
+                        <div class="prod" data-name="Ketorolaco 10 mg tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Ketorolaco 10 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Ketorolaco 30 mg sublinguales">
+                            <div class="prod-top"><h4 class="prod-name">Ketorolaco 30 mg</h4><span class="price">170 RUB</span></div>
+                            <p class="prod-desc">4 tabletas sublinguales</p>
+                        </div>
+                        <div class="prod" data-name="Duralgina inyectable metamizol sódico 1 g">
+                            <div class="prod-top"><h4 class="prod-name">Duralgina inyectable 1 g / 2 ml</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">Metamizol sódico · 1 ámpula</p>
+                        </div>
+                        <div class="prod" data-name="Duralgina 500 mg metamizol sódico tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Duralgina 500 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">Metamizol sódico · 10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Duralgina en jarabe metamizol sódico 250 mg desde recién nacidos">
+                            <div class="prod-top"><h4 class="prod-name">Duralgina en jarabe</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">Metamizol sódico 250 mg / 5 ml · frasco de 100 ml · desde recién nacidos</p>
+                        </div>
+                        <div class="prod" data-name="Ibuprofeno 400 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ibuprofeno 400 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Ibuprofeno en jarabe a partir de 1 año">
+                            <div class="prod-top"><h4 class="prod-name">Ibuprofeno en jarabe</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">A partir de 1 año de edad · frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Paracetamol 500 mg oferta">
+                            <div class="prod-top"><h4 class="prod-name">Paracetamol 500 mg</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                            
+                        </div>
+                        <div class="prod" data-name="Paracetamol supositorios infantiles 300 mg recién nacidos">
+                            <div class="prod-top"><h4 class="prod-name">Paracetamol supositorios infantiles</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">300 mg · 6 unidades · desde recién nacidos</p>
+                        </div>
+                        <div class="prod" data-name="Paracetamol gotas infantiles sabor frambuesa recién nacidos">
+                            <div class="prod-top"><h4 class="prod-name">Paracetamol gotas infantiles</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Sabor frambuesa · frasco de 15 ml · desde recién nacidos</p>
+                        </div>
+                        <div class="prod" data-name="Paracetamol en jarabe sabor fresa a partir de dos años">
+                            <div class="prod-top"><h4 class="prod-name">Paracetamol en jarabe sabor fresa</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">A partir de dos años de edad · frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Indometacina 25 mg">
+                            <div class="prod-top"><h4 class="prod-name">Indometacina 25 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Dexametasona 4 mg">
+                            <div class="prod-top"><h4 class="prod-name">Dexametasona 4 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Buscapina 10 mg hioscina cólicos menstruales">
+                            <div class="prod-top"><h4 class="prod-name">Buscapina 10 mg (hioscina)</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">10 tabletas · dolores menstruales, cólico nefrítico, espasmos gastrointestinales y estomacales</p>
+                        </div>
+                        <div class="prod" data-name="Spray de bencidamina sabor menta garganta aftas">
+                            <div class="prod-top"><h4 class="prod-name">Spray de bencidamina sabor menta</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Antiinflamatorio, analgésico y antiséptico bucofaríngeo · frasco atomizador de 30 ml · alivia la irritación y el dolor de garganta, inflamación en amígdalas y encías, llagas en la boca (aftas)</p>
+                        </div>
+                    </div>
+                </article>
 
-                    <article class="card">
-                        <div class="card-media"><div class="card-icon"><i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i></div></div>
-                        <h3>Desinfección y protección</h3>
-                        <p>Alcohol, antisépticos, mascarillas y productos para mantener tu hogar protegido.</p>
-                        <span class="tag">Protección</span>
-                        <a class="btn btn-primary" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20por%20productos%20de%20desinfecci%C3%B3n" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
-                    </article>
+                <!-- ============ PRÓSTATA ============ -->
+                <article class="cat-block" data-cat="prostata" data-title="Para la próstata">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-mars" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para la próstata</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Tamsulosina 0.4 mg">
+                            <div class="prod-top"><h4 class="prod-name">Tamsulosina 0.4 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Finasterida 5 mg">
+                            <div class="prod-top"><h4 class="prod-name">Finasterida 5 mg</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">15 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Sildenafil 100 mg viagra">
+                            <div class="prod-top"><h4 class="prod-name">Sildenafil 100 mg (Viagra)</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">1 tableta</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ GOTA ============ -->
+                <article class="cat-block" data-cat="gota" data-title="Para la gota">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-bone" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para la gota</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Colchicina 1 mg">
+                            <div class="prod-top"><h4 class="prod-name">Colchicina 1 mg</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">30 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Alopurinol 300 mg">
+                            <div class="prod-top"><h4 class="prod-name">Alopurinol 300 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ ANEMIA ============ -->
+                <article class="cat-block" data-cat="anemia" data-title="Para la anemia">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para la anemia</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Ácido fólico 5 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ácido fólico 5 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Fumarato ferroso 200 mg">
+                            <div class="prod-top"><h4 class="prod-name">Fumarato ferroso 200 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">25 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Hierro dextrán imferon 100 mg inyectable">
+                            <div class="prod-top"><h4 class="prod-name">Hierro dextrán IMFERON 100 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">1 ámpula inyectable</p>
+                        </div>
+                        <div class="prod" data-name="Ciproheptadina hierro complejo B convifer jarabe abre el apetito hemoglobina">
+                            <div class="prod-top"><h4 class="prod-name">Convifer jarabe</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Ciproheptadina, hierro y complejo B · frasco de 110 ml · de 5 años hasta adultos · abre el apetito y sube la hemoglobina</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ SALUD MENTAL ============ -->
+                <article class="cat-block" data-cat="mental" data-title="Salud mental y sistema nervioso">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Salud mental y sistema nervioso</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Levodopa carbidopa 250 mg 25 mg 15 tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Levodopa Carbidopa 250 mg / 25 mg</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">15 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Levodopa carbidopa 250 mg 25 mg 20 tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Levodopa Carbidopa 250 mg / 25 mg</h4><span class="price">850 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Melatonina 3 mg para dormir">
+                            <div class="prod-top"><h4 class="prod-name">Melatonina 3 mg</h4><span class="price">1000 RUB</span></div>
+                            <p class="prod-desc">Para dormir · frasco de 60 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Animalin NITE gomitas para dormir niños">
+                            <div class="prod-top"><h4 class="prod-name">Animalin NITE</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">Relaja y ayuda al sueño · niños mayores de 6 años · frasco de 30 gomitas · producto natural con L-teanina, azahar, manzanilla y toronjil</p>
+                        </div>
+                        <div class="prod" data-name="Sertralina 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Sertralina 50 mg</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">14 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Fenitoína 100 mg">
+                            <div class="prod-top"><h4 class="prod-name">Fenitoína 100 mg</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">Frasco de 50 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Lamotrigina 100 mg 28 tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Lamotrigina 100 mg</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">28 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Lamotrigina 100 mg 7 tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Lamotrigina 100 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">7 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Gabapentina 300 mg">
+                            <div class="prod-top"><h4 class="prod-name">Gabapentina 300 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Pregabalina 75 mg">
+                            <div class="prod-top"><h4 class="prod-name">Pregabalina 75 mg</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">14 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Pregabalina 150 mg">
+                            <div class="prod-top"><h4 class="prod-name">Pregabalina 150 mg</h4><span class="price">270 RUB</span></div>
+                            <p class="prod-desc">7 cápsulas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ ANTICONCEPTIVOS ============ -->
+                <article class="cat-block" data-cat="anticonceptivos" data-title="Anticonceptivos y test de embarazo">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-venus" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Anticonceptivos y test de embarazo</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Test de embarazo">
+                            <div class="prod-top"><h4 class="prod-name">Test de embarazo</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Prueba rápida de embarazo</p>
+                        </div>
+                        <div class="prod" data-name="Píldora del día siguiente levonorgestrel 1.5 mg">
+                            <div class="prod-top"><h4 class="prod-name">Píldora del día siguiente</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Levonorgestrel 1.5 mg · 1 tableta</p>
+                        </div>
+                        <div class="prod" data-name="Tabletas anticonceptivas etinor oceira levonorgestrel etinilestradiol">
+                            <div class="prod-top"><h4 class="prod-name">Tabletas anticonceptivas</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Contiene lo mismo que Etinor y Oceira · Levonorgestrel 0.15 mg / Etinilestradiol 0.03 mg · 28 tabletas para 1 mes</p>
+                        </div>
+                        <div class="prod" data-name="T de cobre dispositivo intrauterino DIU">
+                            <div class="prod-top"><h4 class="prod-name">T de Cobre</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Dispositivo intrauterino</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ TIROIDES ============ -->
+                <article class="cat-block" data-cat="tiroides" data-title="Para la tiroides">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-atom" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para la tiroides</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Levotiroxina sódica 100 mcg">
+                            <div class="prod-top"><h4 class="prod-name">Levotiroxina sódica 100 mcg</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">25 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ DIABETES ============ -->
+                <article class="cat-block" data-cat="diabetes" data-title="Para la diabetes">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-syringe" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para la diabetes</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Metformina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Metformina 500 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Glibenclamida 5 mg">
+                            <div class="prod-top"><h4 class="prod-name">Glibenclamida 5 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">25 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Glimepirida 4 mg">
+                            <div class="prod-top"><h4 class="prod-name">Glimepirida 4 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ ANTIBIÓTICOS ============ -->
+                <article class="cat-block" data-cat="antibioticos" data-title="Antibióticos">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Antibióticos</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Rocefin ceftriazona 1 gramo">
+                            <div class="prod-top"><h4 class="prod-name">Rocefin 1 gramo (Ceftriazona)</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">1 bulbo · sin agua de inyección</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Agua para inyección ampolleta 5 ml">
+                            <div class="prod-top"><h4 class="prod-name">Agua para inyección</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Ampolleta de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Gentamicina inyectable 80 mg">
+                            <div class="prod-top"><h4 class="prod-name">Gentamicina inyectable 80 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">Ámpula de 2 ml</p>
+                        </div>
+                        <div class="prod" data-name="Amikacina inyectable 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Amikacina inyectable 500 mg</h4><span class="price">240 RUB</span></div>
+                            <p class="prod-desc">Ámpula de 2 ml</p>
+                        </div>
+                        <div class="prod" data-name="Fosfomicina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Fosfomicina 500 mg</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">6 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Penicilina benzatínica 1.2 millones">
+                            <div class="prod-top"><h4 class="prod-name">Penicilina benzatínica 1.2 millones</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">1 bulbo · sin agua de inyección</p>
+                        </div>
+                        <div class="prod" data-name="Clindamicina 300 mg">
+                            <div class="prod-top"><h4 class="prod-name">Clindamicina 300 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">8 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Eritromicina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Eritromicina 500 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Claritromicina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Claritromicina 500 mg</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Levofloxacino 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Levofloxacino 500 mg</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">7 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Amoxicilina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Amoxicilina 500 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">6 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Amoxicilina con ácido clavulánico 500 125 mg">
+                            <div class="prod-top"><h4 class="prod-name">Amoxicilina con ácido clavulánico</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">500 / 125 mg · 10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Amoxicilina suspensión 500 mg 5 ml">
+                            <div class="prod-top"><h4 class="prod-name">Amoxicilina suspensión 500 mg / 5 ml</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">Frasco de 75 ml</p>
+                        </div>
+                        <div class="prod" data-name="Cefalexina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Cefalexina 500 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Cefalexina suspensión 250 mg 5 ml">
+                            <div class="prod-top"><h4 class="prod-name">Cefalexina suspensión 250 mg / 5 ml</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 90 ml</p>
+                        </div>
+                        <div class="prod" data-name="Azitromicina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Azitromicina 500 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">3 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Azitromicina suspensión 200 mg 5 ml">
+                            <div class="prod-top"><h4 class="prod-name">Azitromicina suspensión 200 mg / 5 ml</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 30 ml</p>
+                        </div>
+                        <div class="prod" data-name="Sulfaprim 960 mg">
+                            <div class="prod-top"><h4 class="prod-name">Sulfaprim 960 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">7 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Sulfaprim en suspensión">
+                            <div class="prod-top"><h4 class="prod-name">Sulfaprim en suspensión</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Ciprofloxacino 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ciprofloxacino 500 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">7 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Nitrofurantoína 100 mg infección urinaria">
+                            <div class="prod-top"><h4 class="prod-name">Nitrofurantoína 100 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas · antibiótico para infección urinaria</p>
+                        </div>
+                        <div class="prod" data-name="Metronidazol 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Metronidazol 500 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Doxiciclina 100 mg">
+                            <div class="prod-top"><h4 class="prod-name">Doxiciclina 100 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ ESTÓMAGO ============ -->
+                <article class="cat-block" data-cat="estomago" data-title="Para el estómago">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para el estómago</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Sulfato de zinc 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Sulfato de zinc 50 mg</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">Frasco de 30 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Lactobacilos probióticos adultos">
+                            <div class="prod-top"><h4 class="prod-name">Lactobacilos probióticos adultos</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">20 cápsulas de gelatina blanda</p>
+                        </div>
+                        <div class="prod" data-name="Lactobacilos probióticos infantil sabor chocolate">
+                            <div class="prod-top"><h4 class="prod-name">Lactobacilos probióticos infantil</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">20 cápsulas de gelatina blanda sabor chocolate · mayores de 6 años</p>
+                        </div>
+                        <div class="prod" data-name="Ranitidina inyectable 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ranitidina inyectable 50 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">1 ámpula de 2 ml</p>
+                        </div>
+                        <div class="prod" data-name="Picosulfato de sodio gotas estreñimiento">
+                            <div class="prod-top"><h4 class="prod-name">Picosulfato de sodio gotas</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">Para el estreñimiento · frasco de 30 ml</p>
+                        </div>
+                        <div class="prod" data-name="Sulfato de magnesio estreñimiento colonoscopía">
+                            <div class="prod-top"><h4 class="prod-name">Sulfato de magnesio</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Para el estreñimiento en dosis bajas y para la preparación de la colonoscopía usando el sobre completo · caja con sobre sellado de 26 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Leche de magnesia">
+                            <div class="prod-top"><h4 class="prod-name">Leche de magnesia</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">Frasco de 180 ml</p>
+                        </div>
+                        <div class="prod" data-name="Bicarbonato de sodio">
+                            <div class="prod-top"><h4 class="prod-name">Bicarbonato de sodio</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Caja con sobre sellado de 100 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Sal de Picot antiácido efervescente">
+                            <div class="prod-top"><h4 class="prod-name">Sal de Picot</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Antiácido efervescente · 1 sobre</p>
+                        </div>
+                        <div class="prod" data-name="Simeticona gotas para los gases recién nacido">
+                            <div class="prod-top"><h4 class="prod-name">Simeticona gotas 10 g / 100 ml</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">Para los gases · desde recién nacido · frasco de 30 ml</p>
+                        </div>
+                        <div class="prod" data-name="Sucralfato 1 gramo">
+                            <div class="prod-top"><h4 class="prod-name">Sucralfato 1 gramo</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Omeprazol 20 mg 10 cápsulas">
+                            <div class="prod-top"><h4 class="prod-name">Omeprazol 20 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Omeprazol 20 mg 120 cápsulas">
+                            <div class="prod-top"><h4 class="prod-name">Omeprazol 20 mg</h4><span class="price">800 RUB</span></div>
+                            <p class="prod-desc">120 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Omeprazol inyectable 40 mg intravenosa">
+                            <div class="prod-top"><h4 class="prod-name">Omeprazol inyectable 40 mg</h4><span class="price">220 RUB</span></div>
+                            <p class="prod-desc">1 bulbo con polvo para solución inyectable · vía intravenosa</p>
+                        </div>
+                        <div class="prod" data-name="Metoclopramida gotas">
+                            <div class="prod-top"><h4 class="prod-name">Metoclopramida gotas</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Frasco de 20 ml</p>
+                        </div>
+                        <div class="prod" data-name="Metoclopramida tabletas 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Metoclopramida tabletas 10 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Loperamida 2 mg para diarreas">
+                            <div class="prod-top"><h4 class="prod-name">Loperamida 2 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">Para diarreas · 12 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Peptobismol jarabe">
+                            <div class="prod-top"><h4 class="prod-name">Peptobismol jarabe</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Mayores de 6 años hasta adultos · frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Peptobismol tabletas chupables">
+                            <div class="prod-top"><h4 class="prod-name">Peptobismol tabletas chupables</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">6 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Sales de rehidratación oral sin sabor">
+                            <div class="prod-top"><h4 class="prod-name">Sales de rehidratación oral sin sabor</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">1 sobre para preparar 1 litro de agua</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ PRESIÓN / CORAZÓN ============ -->
+                <article class="cat-block" data-cat="presion" data-title="Para la presión, el corazón y la circulación">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para la presión, el corazón y la circulación</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Aparato de presión digital">
+                            <div class="prod-top"><h4 class="prod-name">Aparato de presión digital</h4><span class="price">2600 RUB</span></div>
+                            <p class="prod-desc">Funciona con pilas o con corriente</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Verapamilo 80 mg">
+                            <div class="prod-top"><h4 class="prod-name">Verapamilo 80 mg</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Diltiazem 30 mg">
+                            <div class="prod-top"><h4 class="prod-name">Diltiazem 30 mg</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Digoxina 0.250 mg">
+                            <div class="prod-top"><h4 class="prod-name">Digoxina 0.250 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Dinitrato de isosorbida 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Dinitrato de isosorbida 10 mg</h4><span class="price">270 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Atenolol 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Atenolol 50 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">14 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Atenolol 100 mg">
+                            <div class="prod-top"><h4 class="prod-name">Atenolol 100 mg</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">14 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Enalapril 20 mg">
+                            <div class="prod-top"><h4 class="prod-name">Enalapril 20 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Enalapril 10 mg 30 tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Enalapril 10 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">30 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Clortalidona 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Clortalidona 50 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Lisinopril 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Lisinopril 10 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Losartán 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Losartán 50 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">15 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Amlodipino 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Amlodipino 10 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Furosemida 40 mg">
+                            <div class="prod-top"><h4 class="prod-name">Furosemida 40 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Furosemida inyectable 20 mg">
+                            <div class="prod-top"><h4 class="prod-name">Furosemida inyectable 20 mg</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Ámpula de 2 ml</p>
+                        </div>
+                        <div class="prod" data-name="Hidroclorotiazida 25 mg">
+                            <div class="prod-top"><h4 class="prod-name">Hidroclorotiazida 25 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Captopril 25 mg">
+                            <div class="prod-top"><h4 class="prod-name">Captopril 25 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Nifedipino 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Nifedipino 10 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">20 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Espironolactona 25 mg">
+                            <div class="prod-top"><h4 class="prod-name">Espironolactona 25 mg</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Propanolol 40 mg">
+                            <div class="prod-top"><h4 class="prod-name">Propanolol 40 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">30 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Pentoxifilina 400 mg">
+                            <div class="prod-top"><h4 class="prod-name">Pentoxifilina 400 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Diosmina con hesperidina daflon">
+                            <div class="prod-top"><h4 class="prod-name">Diosmina con Hesperidina</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">Contiene lo mismo que Daflon · 450 mg / 50 mg · 10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Aspirina 100 mg">
+                            <div class="prod-top"><h4 class="prod-name">Aspirina 100 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">15 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Metoprolol 100 mg similar al carvedilol">
+                            <div class="prod-top"><h4 class="prod-name">Metoprolol 100 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">Similar al Carvedilol · 20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Atorvastatina 20 mg">
+                            <div class="prod-top"><h4 class="prod-name">Atorvastatina 20 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Clopidogrel 75 mg">
+                            <div class="prod-top"><h4 class="prod-name">Clopidogrel 75 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ ÓVULOS Y VAGINALES ============ -->
+                <article class="cat-block" data-cat="vaginales" data-title="Óvulos, cremas y tabletas vaginales">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-venus" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Óvulos, cremas y tabletas vaginales</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Clotrimazol crema vaginal 2 %">
+                            <div class="prod-top"><h4 class="prod-name">Clotrimazol crema vaginal 2 %</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">Incluye 3 aplicadores · tubo de 20 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Óvulos de clotrimazol 200 mg">
+                            <div class="prod-top"><h4 class="prod-name">Óvulos de Clotrimazol</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">3 óvulos de 200 mg + tubo de 10 gramos de crema</p>
+                        </div>
+                        <div class="prod" data-name="Óvulos de metronidazol con nistatina 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Óvulos de Metronidazol con Nistatina</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">500 mg / 100 000 UI · 12 óvulos</p>
+                        </div>
+                        <div class="prod" data-name="Tabletas vaginales de nistatina">
+                            <div class="prod-top"><h4 class="prod-name">Tabletas vaginales de nistatina</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">12 tabletas vaginales</p>
+                            <div class="badges"><span class="badge badge-info">Óvulos blandos / tabletas duras</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ ASMA Y GRIPE ============ -->
+                <article class="cat-block" data-cat="asma" data-title="Para el asma, antihistamínicos y gripe">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-lungs" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para el asma, antihistamínicos y gripe</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Nebulizador portátil">
+                            <div class="prod-top"><h4 class="prod-name">Nebulizador portátil</h4><span class="price">1700 RUB</span></div>
+                            <p class="prod-desc">Para dar aerosoles de salbutamol y otros broncodilatadores · funciona con pilas AA o conectado con puerto USB</p>
+                        </div>
+                        <div class="prod" data-name="Becloasma dipropionato de beclometasona spray">
+                            <div class="prod-top"><h4 class="prod-name">Becloasma (Beclometasona) 50 mcg spray</h4><span class="price">1000 RUB</span></div>
+                            <p class="prod-desc">Dipropionato de beclometasona · spray</p>
+                        </div>
+                        <div class="prod" data-name="Salbutamol en spray">
+                            <div class="prod-top"><h4 class="prod-name">Salbutamol en spray</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">Inhalador</p>
+                        </div>
+                        <div class="prod" data-name="Salbutamol en gotas para aerosol 5 mg ml">
+                            <div class="prod-top"><h4 class="prod-name">Salbutamol en gotas (para aerosol)</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">5 mg / ml · frasco de 10 ml</p>
+                        </div>
+                        <div class="prod" data-name="Salbutamol jarabe">
+                            <div class="prod-top"><h4 class="prod-name">Salbutamol jarabe</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">Frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Teofilina 100 mg">
+                            <div class="prod-top"><h4 class="prod-name">Teofilina 100 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">5 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Montelukast 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Montelukast 10 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Ketotifeno 1 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ketotifeno 1 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">15 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Ketotifeno jarabe 20 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ketotifeno jarabe 20 mg</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">Frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Loratadina 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Loratadina 10 mg</h4><span class="price">150 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Cetirizina 10 mg">
+                            <div class="prod-top"><h4 class="prod-name">Cetirizina 10 mg</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Clorfenamina 4 mg antihistamínico">
+                            <div class="prod-top"><h4 class="prod-name">Clorfenamina 4 mg</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Antihistamínico · 20 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Agrifen antigripal">
+                            <div class="prod-top"><h4 class="prod-name">Agrifen (antigripal)</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">Contiene Paracetamol, Cafeína, Fenilefrina y Clorfenamina · 10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Benzonatato 100 mg tos seca">
+                            <div class="prod-top"><h4 class="prod-name">Benzonatato 100 mg</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Alivio de la tos seca · 20 cápsulas</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Ambroxol jarabe flema">
+                            <div class="prod-top"><h4 class="prod-name">Ambroxol jarabe</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">A partir de 2 años hasta adultos · para eliminar flema · frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Ambroxol dextrometorfano jarabe infantil tos y flema">
+                            <div class="prod-top"><h4 class="prod-name">Ambroxol / Dextrometorfano jarabe infantil</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">A partir de 2 años · tos y flema · frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Ambroxol dextrometorfano jarabe adultos tos y flema">
+                            <div class="prod-top"><h4 class="prod-name">Ambroxol / Dextrometorfano jarabe adultos</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Tos y flema · frasco de 120 ml</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ MAREOS ============ -->
+                <article class="cat-block" data-cat="mareos" data-title="Para los mareos y náuseas">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-spinner" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para los mareos y náuseas</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Ondansetron 8 mg tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Ondansetron 8 mg</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Ondansetron 8 mg inyectable intravenosa">
+                            <div class="prod-top"><h4 class="prod-name">Ondansetron 8 mg inyectable</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Vía intravenosa · 1 ámpula de 4 ml</p>
+                        </div>
+                        <div class="prod" data-name="Meclizine con piridoxina vitamina B6 meclizon">
+                            <div class="prod-top"><h4 class="prod-name">Meclizine con Piridoxina (Meclizon)</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">25 mg / 50 mg · vitamina B6 · 10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Cinarizina 75 mg">
+                            <div class="prod-top"><h4 class="prod-name">Cinarizina 75 mg</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">30 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ GOTAS ============ -->
+                <article class="cat-block" data-cat="gotas" data-title="Gotas">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Gotas</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Gotas nasales oximetazolina adultos">
+                            <div class="prod-top"><h4 class="prod-name">Gotas nasales oximetazolina adultos</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Frasco atomizador de 20 ml</p>
+                        </div>
+                        <div class="prod" data-name="Gotas nasales oximetazolina infantil mayores de 2 años">
+                            <div class="prod-top"><h4 class="prod-name">Gotas nasales oximetazolina infantil</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Mayores de 2 años · frasco atomizador de 20 ml</p>
+                        </div>
+                        <div class="prod" data-name="Cromoglicato de sodio 40 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Cromoglicato de sodio 40 mg/ml gotas</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Prednisolona 5 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Prednisolona 5 mg/ml gotas</h4><span class="price">900 RUB</span></div>
+                            <p class="prod-desc">Frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Ciprofloxacino 3 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Ciprofloxacino 3 mg/ml gotas</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Cloranfenicol 5 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Cloranfenicol 5 mg/ml gotas</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 15 ml</p>
+                        </div>
+                        <div class="prod" data-name="Timolol 5 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Timolol 5 mg/ml gotas</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Dorzolamida con timolol gotas">
+                            <div class="prod-top"><h4 class="prod-name">Dorzolamida con Timolol gotas</h4><span class="price">1300 RUB</span></div>
+                            <p class="prod-desc">20 mg, 5 mg/ml · frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Dorzolamida sola gotas">
+                            <div class="prod-top"><h4 class="prod-name">Dorzolamida sola gotas</h4><span class="price">1500 RUB</span></div>
+                            <p class="prod-desc">20 mg/ml · frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Latanoprost 0.05 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Latanoprost 0.05 mg/ml gotas</h4><span class="price">1500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 2.5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Diclofenaco sódico 1 mg ml gotas">
+                            <div class="prod-top"><h4 class="prod-name">Diclofenaco sódico 1 mg/ml gotas</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Frasco de 5 ml</p>
+                        </div>
+                        <div class="prod" data-name="Hipromelosa lágrimas artificiales sin preservantes">
+                            <div class="prod-top"><h4 class="prod-name">Hipromelosa (lágrimas artificiales)</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Sin preservantes · 0.5 % · frasco de 15 ml</p>
+                        </div>
+                        <div class="prod" data-name="Gotas para dolor de oído lidocaína neomicina">
+                            <div class="prod-top"><h4 class="prod-name">Gotas para dolor de oído</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Lidocaína con Neomicina · frasco de 20 ml</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ VITAMINAS ============ -->
+                <article class="cat-block" data-cat="vitaminas" data-title="Vitaminas y suplementos">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-capsules" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Vitaminas y suplementos</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="La femme vitaminas menopausia">
+                            <div class="prod-top"><h4 class="prod-name">La Femme</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Vitaminas para disminuir los síntomas de la menopausia · 10 cápsulas · con vitamina A, D3, C, B1, B2, B6, nicotinamida, ácido fólico, isoflavonas de soya, cimicifuga racemosa, corteza de magnolia, canela de casia y pasiflora</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina B12 cianocobalamina 1000 mcg masticables">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina B12 Cianocobalamina 1000 mcg</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Frasco de 30 tabletas masticables</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina B12 inyectable hidroxocobalamina 1000 mcg">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina B12 inyectable</h4><span class="price">240 RUB</span></div>
+                            <p class="prod-desc">Hidroxocobalamina 1000 mcg/ml · 1 ámpula de 1 ml</p>
+                        </div>
+                        <div class="prod" data-name="Prenatales una diaria">
+                            <div class="prod-top"><h4 class="prod-name">Prenatales</h4><span class="price">2000 RUB</span></div>
+                            <p class="prod-desc">Frasco con 90 cápsulas · una diaria</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Vitaminas y minerales infantiles gomitas masticables">
+                            <div class="prod-top"><h4 class="prod-name">Vitaminas y minerales infantiles</h4><span class="price">950 RUB</span></div>
+                            <p class="prod-desc">Gomitas masticables · frasco con 60 gomitas</p>
+                        </div>
+                        <div class="prod" data-name="Colágeno hidrolizado 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Colágeno hidrolizado 500 mg</h4><span class="price">600 RUB</span></div>
+                            <p class="prod-desc">60 cápsulas de gel</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina A 50 mg">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina A 50 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">20 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina E 850 mg">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina E 850 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">15 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina C gotas infantiles con A y D sistema inmunológico">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina C gotas infantiles</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Enriquecida con A y D para el sistema inmunológico · frasco de 25 ml · desde recién nacido</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina C infantil 480 mg chupables">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina C infantil 480 mg</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Frasco con 80 tabletas chupables de sabor</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina C 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina C 500 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Vitamina D3 4000 UI colecalciferol">
+                            <div class="prod-top"><h4 class="prod-name">Vitamina D3 4000 UI</h4><span class="price">750 RUB</span></div>
+                            <p class="prod-desc">Colecalciferol · frasco de 30 tabletas masticables</p>
+                        </div>
+                        <div class="prod" data-name="Emulsión de Scott sabor plátano">
+                            <div class="prod-top"><h4 class="prod-name">Emulsión de Scott sabor plátano</h4><span class="price">950 RUB</span></div>
+                            <p class="prod-desc">Frasco de 240 ml · a partir de 1 año de edad</p>
+                        </div>
+                        <div class="prod" data-name="Complejo B B1 B6 B12 cápsulas">
+                            <div class="prod-top"><h4 class="prod-name">Complejo B (B1, B6 y B12)</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Combedi complejo B inyectable troabin">
+                            <div class="prod-top"><h4 class="prod-name">Combedi (complejo B inyectable)</h4><span class="price">1200 RUB</span></div>
+                            <p class="prod-desc">100 mg B1, 50 mg B6, 10 mg B12 · 5 dosis con sus jeringas · lo mismo que Troabin</p>
+                        </div>
+                        <div class="prod" data-name="Combedi DL complejo B inyectable con diclofenaco y lidocaína">
+                            <div class="prod-top"><h4 class="prod-name">Combedi DL</h4><span class="price">1000 RUB</span></div>
+                            <p class="prod-desc">Complejo B inyectable con diclofenaco y lidocaína · 100 mg B1, 100 mg B6, 5 mg B12 · 3 dosis con sus jeringas</p>
+                        </div>
+                        <div class="prod" data-name="Combedi DX complejo B inyectable con dexametasona y lidocaína">
+                            <div class="prod-top"><h4 class="prod-name">Combedi DX</h4><span class="price">1000 RUB</span></div>
+                            <p class="prod-desc">Complejo B inyectable con dexametasona y lidocaína · 100 mg B1, 100 mg B6, 5 mg B12 · 3 dosis con sus jeringas</p>
+                        </div>
+                        <div class="prod" data-name="Omega 3 1000 mg">
+                            <div class="prod-top"><h4 class="prod-name">Omega 3 1000 mg</h4><span class="price">2000 RUB</span></div>
+                            <p class="prod-desc">Frasco de 100 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Omega 3 6 9">
+                            <div class="prod-top"><h4 class="prod-name">Omega 3-6-9</h4><span class="price">1200 RUB</span></div>
+                            <p class="prod-desc">Frasco de 60 cápsulas</p>
+                        </div>
+                        <div class="prod" data-name="Glucosamina condroitín colágeno MSM vitamina C">
+                            <div class="prod-top"><h4 class="prod-name">Glucosamina, condroitín, colágeno, MSM y Vitamina C</h4><span class="price">850 RUB</span></div>
+                            <p class="prod-desc">Frasco de 30 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ CURACIONES ============ -->
+                <article class="cat-block" data-cat="curaciones" data-title="Curaciones y material estéril">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-briefcase-medical" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Curaciones y material estéril</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Jeringas de 5 ml">
+                            <div class="prod-top"><h4 class="prod-name">Jeringas de 5 ml</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Jeringa estéril</p>
+                        </div>
+                        <div class="prod" data-name="Jeringas de 10 ml">
+                            <div class="prod-top"><h4 class="prod-name">Jeringas de 10 ml</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Jeringa estéril</p>
+                        </div>
+                        <div class="prod" data-name="Catéter para venoclisis trocar 24">
+                            <div class="prod-top"><h4 class="prod-name">Catéter para venoclisis TROCAR (# 24)</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">Catéter intravenoso</p>
+                        </div>
+                        <div class="prod" data-name="Sonda foley vía uretral 16 18 20">
+                            <div class="prod-top"><h4 class="prod-name">Sonda Foley (vía uretral)</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc"># 16, 18 y 20</p>
+                        </div>
+                        <div class="prod" data-name="Colector de orina tipo preservativo para hombre">
+                            <div class="prod-top"><h4 class="prod-name">Colector de orina tipo preservativo para hombre</h4><span class="price">300 RUB</span></div>
+                            <p class="prod-desc">Reciclable</p>
+                        </div>
+                        <div class="prod" data-name="Bolsa colectora de orina para sonda">
+                            <div class="prod-top"><h4 class="prod-name">Bolsa colectora de orina</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Para conectar a la sonda · pueden usarse pegada al muslo con elástico para personas que caminen</p>
+                        </div>
+                        <div class="prod" data-name="Vaso recolector estéril para muestras clínicas orina heces">
+                            <div class="prod-top"><h4 class="prod-name">Vaso recolector estéril para muestras clínicas</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Con tapa de rosca · para muestras de orina y heces fecales · 100 ml</p>
+                        </div>
+                        <div class="prod" data-name="Violeta genciana">
+                            <div class="prod-top"><h4 class="prod-name">Violeta Genciana</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">Frasco de 40 ml</p>
+                        </div>
+                        <div class="prod" data-name="Cloruro de benzalconio rojo similar al mercuro cromo">
+                            <div class="prod-top"><h4 class="prod-name">Cloruro de benzalconio rojo</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">Similar al Mercurocromo · frasco de 40 ml</p>
+                        </div>
+                        <div class="prod" data-name="Yodo povidona">
+                            <div class="prod-top"><h4 class="prod-name">Yodo povidona</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Alcohol puro para curaciones 70">
+                            <div class="prod-top"><h4 class="prod-name">Alcohol puro para curaciones 70º</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 110 ml</p>
+                        </div>
+                        <div class="prod" data-name="Agua oxigenada 10 volúmenes">
+                            <div class="prod-top"><h4 class="prod-name">Agua oxigenada de 10 volúmenes</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Bisturí 22">
+                            <div class="prod-top"><h4 class="prod-name">Bisturí (# 22)</h4><span class="price">100 RUB</span></div>
+                            <p class="prod-desc">Hoja de bisturí</p>
+                        </div>
+                        
+                        <div class="prod" data-name="Venda elástica 7.5 cm x 5 metros">
+                            <div class="prod-top"><h4 class="prod-name">Venda elástica</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">Rollo de 7.5 cm de ancho x 5 metros de largo estirada</p>
+                        </div>
+                        <div class="prod" data-name="Algodón paquete 50 gramos torundas">
+                            <div class="prod-top"><h4 class="prod-name">Algodón</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">Paquete sellado de 50 gramos · plisado y en torundas</p>
+                        </div>
+                        <div class="prod" data-name="Curitas 10 unidades">
+                            <div class="prod-top"><h4 class="prod-name">Curitas</h4><span class="price">200 RUB</span></div>
+                            <p class="prod-desc">10 unidades</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ HONGOS Y PARÁSITOS ============ -->
+                <article class="cat-block" data-cat="hongos" data-title="Para hongos, parásitos y herpes">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-virus" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Para hongos, parásitos y herpes</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Fluconazol 150 mg dosis única">
+                            <div class="prod-top"><h4 class="prod-name">Fluconazol 150 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">1 cápsula vía oral · dosis única</p>
+                        </div>
+                        <div class="prod" data-name="Nistatina en suspensión">
+                            <div class="prod-top"><h4 class="prod-name">Nistatina en suspensión</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Frasco con polvo para 24 ml con gotero</p>
+                        </div>
+                        <div class="prod" data-name="Ivermectina 6 mg piojos sarna parásitos">
+                            <div class="prod-top"><h4 class="prod-name">Ivermectina 6 mg</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Piojos, sarna y parásitos · 2 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Líquido repelente de piojos para prevenir">
+                            <div class="prod-top"><h4 class="prod-name">Líquido repelente de piojos</h4><span class="price">1800 RUB</span></div>
+                            <p class="prod-desc">Para prevenir, no los mata · frasco en spray de 250 ml</p>
+                        </div>
+                        <div class="prod" data-name="Mebendazol 100 mg">
+                            <div class="prod-top"><h4 class="prod-name">Mebendazol 100 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">6 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Albendazol 200 mg tabletas">
+                            <div class="prod-top"><h4 class="prod-name">Albendazol 200 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">6 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Albendazol suspensión 400 mg dosis única">
+                            <div class="prod-top"><h4 class="prod-name">Albendazol suspensión 400 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">20 mg / ml · frasco de 20 ml · dosis única</p>
+                        </div>
+                        <div class="prod" data-name="Secnidazol 500 mg">
+                            <div class="prod-top"><h4 class="prod-name">Secnidazol 500 mg</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">8 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Nitazoxanida 500 mg giardias plantassel">
+                            <div class="prod-top"><h4 class="prod-name">Nitazoxanida 500 mg</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">Para las giardias · 7 tabletas · lo mismo que Plantassel</p>
+                        </div>
+                        <div class="prod" data-name="Nitazoxanida suspensión 100 mg 5 ml plantassel">
+                            <div class="prod-top"><h4 class="prod-name">Nitazoxanida suspensión</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">100 mg / 5 ml · frasco con 60 ml · lo mismo que Plantassel</p>
+                        </div>
+                        <div class="prod" data-name="Ketoconazol 200 mg">
+                            <div class="prod-top"><h4 class="prod-name">Ketoconazol 200 mg</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                        <div class="prod" data-name="Champú de ketoconazol">
+                            <div class="prod-top"><h4 class="prod-name">Champú de ketoconazol</h4><span class="price">1000 RUB</span></div>
+                            <p class="prod-desc">Frasco de 120 ml</p>
+                        </div>
+                        <div class="prod" data-name="Terbinafina al 1% spray">
+                            <div class="prod-top"><h4 class="prod-name">Terbinafina al 1% spray</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Frasco de 30 ml</p>
+                        </div>
+                        <div class="prod" data-name="Aciclovir 400 mg tabletas herpes">
+                            <div class="prod-top"><h4 class="prod-name">Aciclovir 400 mg</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">10 tabletas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ============ CREMAS ============ -->
+                <article class="cat-block" data-cat="cremas" data-title="Cremas, geles y ungüentos">
+                    <div class="cat-head">
+                        <div class="cat-title">
+                            <span class="cat-ico"><i class="fa-solid fa-pump-medical" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>Cremas, geles y ungüentos</h3>
+                                <span class="cat-count"></span>
+                            </div>
+                        </div>
+                        <a class="cat-link" href="https://wa.me/5358381570?text=Hola%2C%20quiero%20consultar%20productos%20de%20farmacia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar</a>
+                    </div>
+                    <div class="prod-grid">
+                        <div class="prod" data-name="Tretinoina 0.05 % acné manchas arrugas">
+                            <div class="prod-top"><h4 class="prod-name">Tretinoina 0.05 %</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Para el acné, manchas y arrugas · tubo de 20 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Gel lidocaína con polidocanol encías bebés">
+                            <div class="prod-top"><h4 class="prod-name">Gel Lidocaína con Polidocanol</h4><span class="price">650 RUB</span></div>
+                            <p class="prod-desc">Para el alivio de las molestias en las encías de los bebés · tubo de 10 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Crema para fijar prótesis dentales">
+                            <div class="prod-top"><h4 class="prod-name">Crema para fijar prótesis dentales</h4><span class="price">1200 RUB</span></div>
+                            <p class="prod-desc">Tubo de 40 g</p>
+                        </div>
+                        <div class="prod" data-name="Ketoconazol crema">
+                            <div class="prod-top"><h4 class="prod-name">Ketoconazol crema</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Tubo de 20 g</p>
+                        </div>
+                        <div class="prod" data-name="Terbinafina crema">
+                            <div class="prod-top"><h4 class="prod-name">Terbinafina crema</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Tubo de 20 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Miconazol crema">
+                            <div class="prod-top"><h4 class="prod-name">Miconazol crema</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Tubo de 20 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Clotrimazol crema">
+                            <div class="prod-top"><h4 class="prod-name">Clotrimazol crema</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Tubo de 20 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Mupirocina ungüento 2 % impétigo">
+                            <div class="prod-top"><h4 class="prod-name">Mupirocina ungüento 2 %</h4><span class="price">1000 RUB</span></div>
+                            <p class="prod-desc">Para impétigo · tubo de 15 gramos</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Aciclovir crema 5 % herpes">
+                            <div class="prod-top"><h4 class="prod-name">Aciclovir crema 5 %</h4><span class="price">250 RUB</span></div>
+                            <p class="prod-desc">Tubo de 5 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Vaselina">
+                            <div class="prod-top"><h4 class="prod-name">Vaselina</h4><span class="price">400 RUB</span></div>
+                            <p class="prod-desc">Frasco de 60 gramos</p>
+                            <div class="badges"></div>
+                        </div>
+                        <div class="prod" data-name="Loción de zinc y calamina">
+                            <div class="prod-top"><h4 class="prod-name">Loción de zinc y calamina</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">Frasco de 180 g</p>
+                        </div>
+                        <div class="prod" data-name="Ungüento para hemorroides lidocaína hidrocortisona">
+                            <div class="prod-top"><h4 class="prod-name">Ungüento para hemorroides</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">Lidocaína, hidrocortisona, óxido de zinc y subacetato de aluminio · tubo de 20 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Triamcinolona crema">
+                            <div class="prod-top"><h4 class="prod-name">Triamcinolona crema</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Tubo de 40 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Clobetasol crema 0.05 %">
+                            <div class="prod-top"><h4 class="prod-name">Clobetasol crema 0.05 %</h4><span class="price">350 RUB</span></div>
+                            <p class="prod-desc">Tubo de 25 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Clobetasol ungüento 0.05 %">
+                            <div class="prod-top"><h4 class="prod-name">Clobetasol ungüento 0.05 %</h4><span class="price">550 RUB</span></div>
+                            <p class="prod-desc">Tubo de 25 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Hidrocortisona crema 1%">
+                            <div class="prod-top"><h4 class="prod-name">Hidrocortisona crema 1%</h4><span class="price">700 RUB</span></div>
+                            <p class="prod-desc">Tubo de 60 g</p>
+                        </div>
+                        <div class="prod" data-name="Triple acción crema betametazona clotrimazol gentamicina">
+                            <div class="prod-top"><h4 class="prod-name">Triple Acción crema</h4><span class="price">450 RUB</span></div>
+                            <p class="prod-desc">Betametazona, clotrimazol y gentamicina · tubo de 40 gramos</p>
+                        </div>
+                        <div class="prod" data-name="Sulfadiazina de plata crema quemaduras escaras">
+                            <div class="prod-top"><h4 class="prod-name">Sulfadiazina de plata crema</h4><span class="price">500 RUB</span></div>
+                            <p class="prod-desc">Quemaduras y escaras · tubo de 28 gramos</p>
+                        </div>
+                        
+                    </div>
+                </article>
+
+                <div class="empty is-hidden" id="vacio">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    No encontramos productos que coincidan con tu búsqueda. Prueba con otro nombre o escríbenos por WhatsApp.
                 </div>
 
                 <div class="note">
                     <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                    <div><strong>Nota:</strong> La disponibilidad y los precios pueden variar. Escríbenos por WhatsApp o Telegram para confirmar la lista actualizada de productos de farmacia.</div>
+                    <div><strong>Nota:</strong> Los precios pueden variar sin previo aviso. La disponibilidad de cada producto se confirma al momento de la consulta. Escríbenos por WhatsApp o Telegram para verificar la lista actualizada.</div>
                 </div>
             </div>
         </section>
@@ -522,6 +1968,8 @@
         </section>
     </main>
 
+    <a class="to-top" href="#catalogo" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+
     <footer>
         <div class="container footer-inner">
             <div>
@@ -535,5 +1983,98 @@
             </div>
         </div>
     </footer>
+
+    <script>
+    (function () {
+        'use strict';
+
+        var norm = function (s) {
+            return (s || '').toString().toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        };
+
+        var blocks = Array.prototype.slice.call(document.querySelectorAll('.cat-block'));
+        var searchInput = document.getElementById('buscador');
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var empty = document.getElementById('vacio');
+        var results = document.getElementById('resultados');
+        var activeCat = 'all';
+        var totalAll = 0;
+
+        // Preparar datos, contadores y enlaces de cada categoría
+        blocks.forEach(function (block) {
+            var prods = Array.prototype.slice.call(block.querySelectorAll('.prod'));
+            totalAll += prods.length;
+
+            prods.forEach(function (p) {
+                p._search = norm(p.getAttribute('data-name') || p.textContent);
+            });
+            block._title = norm(block.getAttribute('data-title') || '');
+
+            var countEl = block.querySelector('.cat-count');
+            if (countEl) {
+                countEl.textContent = prods.length + (prods.length === 1 ? ' producto' : ' productos');
+            }
+
+            var link = block.querySelector('.cat-link');
+            if (link) {
+                var title = block.getAttribute('data-title') || '';
+                link.setAttribute(
+                    'href',
+                    'https://wa.me/5358381570?text=' + encodeURIComponent(
+                        'Hola, quiero consultar por productos de la categoría: ' + title
+                    )
+                );
+            }
+        });
+
+        function apply() {
+            var q = norm(searchInput.value.trim());
+            var total = 0;
+
+            blocks.forEach(function (block) {
+                var catOk = (activeCat === 'all') || (activeCat === block.getAttribute('data-cat'));
+                var titleMatch = q !== '' && block._title.indexOf(q) !== -1;
+                var visible = 0;
+
+                block.querySelectorAll('.prod').forEach(function (p) {
+                    var ok = catOk && (q === '' || titleMatch || p._search.indexOf(q) !== -1);
+                    p.classList.toggle('is-hidden', !ok);
+                    if (ok) { visible++; }
+                });
+
+                block.classList.toggle('is-hidden', visible === 0);
+                total += visible;
+            });
+
+            if (total === 0) {
+                empty.classList.remove('is-hidden');
+                results.textContent = 'Sin resultados para tu búsqueda';
+            } else {
+                empty.classList.add('is-hidden');
+                if (q !== '') {
+                    results.textContent = total + (total === 1 ? ' resultado' : ' resultados') +
+                        ' para “' + searchInput.value.trim() + '”';
+                } else {
+                    results.textContent = 'Mostrando ' + total + ' productos disponibles';
+                }
+            }
+        }
+
+        searchInput.addEventListener('input', apply);
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chips.forEach(function (c) { c.classList.remove('active'); });
+                chip.classList.add('active');
+                activeCat = chip.getAttribute('data-cat');
+                apply();
+            });
+        });
+
+        apply();
+    })();
+    </script>
 </body>
 </html>
